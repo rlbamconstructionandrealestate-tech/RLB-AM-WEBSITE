@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Projects - RLB-AM Construction{% endblock %}
+
+{% block content %}
+<section id="projects" class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="lead text-muted">Delivering excellence across East Africa</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow h-100 hover-card">
+                    <img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+                    <div class="card-body">
+                        <h4>Horizon Plaza</h4>
+                        <p><strong>Location:</strong> Dodoma</p>
+                        <p><strong>Category:</strong> Commercial Building</p>
+                        <p><strong>Status:</strong> Completed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow h-100 hover-card">
+                    <img src="{% static 'images/images3.jpg' %}" class="card-img-top">
+                    <div class="card-body">
+                        <h4>Major Road Upgrade</h4>
+                        <p><strong>Location:</strong> Tanzania</p>
+                        <p><strong>Category:</strong> Civil Engineering</p>
+                        <p><strong>Status:</strong> Completed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow h-100 hover-card">
+                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+                    <div class="card-body">
+                        <h4>Luxury Villa Estate</h4>
+                        <p><strong>Location:</strong> Arusha</p>
+                        <p><strong>Category:</strong> Real Estate</p>
+                        <p><strong>Status:</strong> Ongoing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

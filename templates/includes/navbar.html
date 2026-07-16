@@ -1,0 +1,219 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+
+    <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">
+
+            <span class="text-warning">RLB-AM</span>
+            Construction & Real Estate Ltd.
+
+        </a>
+
+
+        <!-- MOBILE BUTTON -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                <!-- HOME -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}">
+                        Home
+                    </a>
+                </li>
+
+
+                <!-- ABOUT -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}#about">
+                        About
+                    </a>
+                </li>
+
+
+                <!-- SERVICES -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}#services">
+                        Services
+                    </a>
+                </li>
+
+
+                <!-- EQUIPMENT -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}#equipment">
+                        Equipment
+                    </a>
+                </li>
+
+
+                <!-- PROJECTS -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}#projects">
+                        Projects
+                    </a>
+                </li>
+
+
+                <!-- CONTACT -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}#contact">
+                        Contact
+                    </a>
+                </li>
+
+
+                <!-- QUOTE BUTTON -->
+                <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+
+                    <a href="{% url 'core:quote' %}"
+                       class="btn btn-warning rounded-pill px-4 fw-bold">
+
+                        Get Quote
+
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<style>
+
+.navbar {
+
+    background: rgba(11,31,58,.15);
+
+    backdrop-filter: blur(12px);
+
+    transition: .35s ease;
+
+}
+
+
+.navbar.shadow {
+
+    background:#0B1F3A !important;
+
+}
+
+
+
+.navbar-brand {
+
+    font-size:1.25rem;
+
+    letter-spacing:.5px;
+
+    max-width:350px;
+
+}
+
+
+
+.nav-link {
+
+    color:#ffffff !important;
+
+    font-weight:600;
+
+    margin-left:12px;
+
+    transition:.3s ease;
+
+}
+
+
+
+.nav-link:hover {
+
+    color:#D4AF37 !important;
+
+}
+
+
+
+.btn-warning {
+
+    background:#D4AF37;
+
+    border:none;
+
+    color:#0B1F3A;
+
+}
+
+
+
+.btn-warning:hover {
+
+    background:#F59E0B;
+
+    color:white;
+
+}
+
+
+
+@media(max-width:991px){
+
+
+    .navbar-collapse {
+
+        background:#0B1F3A;
+
+        padding:20px;
+
+        margin-top:15px;
+
+        border-radius:10px;
+
+    }
+
+
+    .nav-link {
+
+        margin-left:0;
+
+        padding:10px 0;
+
+    }
+
+
+}
+
+
+</style>

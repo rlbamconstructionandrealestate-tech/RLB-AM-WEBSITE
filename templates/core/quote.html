@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Request A Quote | RLB-AM Construction
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="py-5 mt-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h1 class="fw-bold">
+Request A Free Quote
+</h1>
+
+<p>
+Tell us about your construction project and our engineering team will contact you.
+</p>
+
+</div>
+
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+
+<form class="card shadow p-5">
+
+
+<div class="mb-3">
+
+<label>
+Full Name
+</label>
+
+<input class="form-control"
+type="text"
+placeholder="Your Name">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>
+Phone Number
+</label>
+
+<input class="form-control"
+type="text"
+placeholder="Phone">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>
+Email
+</label>
+
+<input class="form-control"
+type="email"
+placeholder="Email">
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label>
+Service Required
+</label>
+
+<select class="form-control">
+
+<option>
+Building Construction
+</option>
+
+<option>
+Road Construction
+</option>
+
+<option>
+Equipment Rental
+</option>
+
+<option>
+Real Estate Development
+</option>
+
+<option>
+Other
+</option>
+
+
+</select>
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label>
+Project Details
+</label>
+
+<textarea class="form-control"
+rows="5"
+placeholder="Describe your project">
+
+</textarea>
+
+</div>
+
+
+
+<button class="btn btn-warning btn-lg">
+
+Submit Request
+
+</button>
+
+
+</form>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+{% endblock %}

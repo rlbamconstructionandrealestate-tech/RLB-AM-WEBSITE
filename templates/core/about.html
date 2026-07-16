@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About RLB-AM Construction & Real Estate Ltd{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-image {
+        border-radius: 15px;
+        box-shadow: 0 25px 60px rgba(0,0,0,.15);
+    }
+    .value-card {
+        padding: 35px 25px;
+        text-align: center;
+        border-radius: 15px;
+        transition: all 0.4s;
+    }
+    .value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="{% static 'images/images4.jpg' %}" class="about-image img-fluid" alt="About RLB-AM">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="section-title">About RLB-AM</h2>
+                <p class="lead mt-4">
+                    Established in 2025 and headquartered in Dodoma, Tanzania, RLB-AM Construction & Real Estate Ltd is a fast-growing, professional construction company committed to building East Africa’s future.
+                </p>
+                <p>
+                    We specialize in high-quality building construction, civil engineering, road construction, heavy equipment rental, infrastructure development, and real estate solutions.
+                </p>
+
+                <div class="row mt-5 g-4">
+                    <div class="col-md-6">
+                        <div class="value-card bg-white">
+                            <i class="fas fa-check-circle text-warning fs-1 mb-3"></i>
+                            <h5>Quality Assurance</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card bg-white">
+                            <i class="fas fa-check-circle text-warning fs-1 mb-3"></i>
+                            <h5>Modern Equipment</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card bg-white">
+                            <i class="fas fa-check-circle text-warning fs-1 mb-3"></i>
+                            <h5>Experienced Team</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card bg-white">
+                            <i class="fas fa-check-circle text-warning fs-1 mb-3"></i>
+                            <h5>On-Time Delivery</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

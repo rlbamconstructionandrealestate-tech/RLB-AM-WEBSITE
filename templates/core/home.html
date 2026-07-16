@@ -1,0 +1,1470 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}RLB-AM Construction & Real Estate Ltd | Building East Africa's Future{% endblock %}
+
+{% block meta_description %}
+RLB-AM Construction & Real Estate Ltd is a professional Tanzanian construction company specializing in building construction, civil engineering, heavy equipment rental, road construction, infrastructure development and real estate across East Africa.
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+:root{
+--primary:#0B1F3A;
+--secondary:#D4AF37;
+--accent:#F59E0B;
+--light:#F8FAFC;
+--dark:#1F2937;
+}
+
+section{
+padding:100px 0;
+}
+
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+color:#fff;
+overflow:hidden;
+}
+
+.hero-slide{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+animation:heroSlider 25s infinite;
+}
+
+.hero-slide:nth-child(1){
+background:
+linear-gradient(rgba(11,31,58,.80),rgba(11,31,58,.82)),
+url("{% static 'images/images4.jpg' %}");
+animation-delay:0s;
+}
+
+.hero-slide:nth-child(2){
+background:
+linear-gradient(rgba(11,31,58,.80),rgba(11,31,58,.82)),
+url("{% static 'images/images3.jpg' %}");
+animation-delay:5s;
+}
+
+.hero-slide:nth-child(3){
+background:
+linear-gradient(rgba(11,31,58,.80),rgba(11,31,58,.82)),
+url("{% static 'images/images.jpg' %}");
+animation-delay:10s;
+}
+
+.hero-slide:nth-child(4){
+background:
+linear-gradient(rgba(11,31,58,.80),rgba(11,31,58,.82)),
+url("{% static 'images/heavy-construction-equipment.jpg' %}");
+animation-delay:15s;
+}
+
+.hero-slide:nth-child(5){
+background:
+linear-gradient(rgba(11,31,58,.80),rgba(11,31,58,.82)),
+url("{% static 'images/excavator-construction-equipment.jpg' %}");
+animation-delay:20s;
+}
+
+@keyframes heroSlider{
+
+0%{
+opacity:0;
+transform:scale(1.1);
+}
+
+5%{
+opacity:1;
+}
+
+20%{
+opacity:1;
+}
+
+25%{
+opacity:0;
+}
+
+100%{
+opacity:0;
+}
+
+}
+
+.hero-content{
+position:relative;
+z-index:20;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+line-height:1.2;
+}
+
+.hero p{
+font-size:1.3rem;
+max-width:700px;
+}
+
+.btn-gold{
+
+background:var(--secondary);
+color:#fff;
+padding:15px 35px;
+font-weight:700;
+border-radius:50px;
+}
+
+.btn-gold:hover{
+
+background:#be9827;
+color:#fff;
+
+}
+
+.btn-outline-light{
+
+padding:15px 35px;
+border-radius:50px;
+
+}
+
+.highlight-card{
+
+background:#fff;
+padding:35px;
+text-align:center;
+border-radius:15px;
+transition:.4s;
+
+}
+
+.highlight-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 20px 50px rgba(0,0,0,.1);
+
+}
+
+.highlight-icon{
+
+font-size:45px;
+color:var(--secondary);
+margin-bottom:20px;
+
+}
+
+.about-image{
+
+width:100%;
+border-radius:15px;
+
+box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+}
+
+.section-title{
+
+font-size:2.7rem;
+font-weight:800;
+color:var(--primary);
+
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+<div class="hero-slide"></div>
+<div class="hero-slide"></div>
+<div class="hero-slide"></div>
+<div class="hero-slide"></div>
+<div class="hero-slide"></div>
+
+<div class="container hero-content">
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<h1>
+
+Building East Africa's Future with Excellence
+
+</h1>
+
+<p class="my-4">
+
+RLB-AM Construction & Real Estate Ltd. is a Tanzanian construction company delivering premium building construction, civil engineering, heavy equipment rental, infrastructure development, road construction and professional subcontracting services throughout East Africa.
+
+</p>
+
+<div class="mt-5">
+
+<a href="{% url 'core:contact' %}" class="btn btn-gold me-3">
+
+Get Free Quotation
+
+</a>
+
+<a href="#about" class="btn btn-outline-light">
+
+View Company
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="bg-light">
+
+<div class="container">
+
+<div class="row text-center">
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="highlight-card">
+
+<div class="highlight-icon">
+
+<i class="fas fa-building"></i>
+
+</div>
+
+<h4>Building Construction</h4>
+
+<p>
+
+Commercial, residential and industrial construction projects.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="highlight-card">
+
+<div class="highlight-icon">
+
+<i class="fas fa-truck-monster"></i>
+
+</div>
+
+<h4>Heavy Equipment</h4>
+
+<p>
+
+Modern excavators, loaders and construction machinery.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="highlight-card">
+
+<div class="highlight-icon">
+
+<i class="fas fa-city"></i>
+
+</div>
+
+<h4>Real Estate</h4>
+
+<p>
+
+Land development and investment opportunities.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<div class="highlight-card">
+
+<div class="highlight-icon">
+
+<i class="fas fa-earth-africa"></i>
+
+</div>
+
+<h4>East Africa</h4>
+
+<p>
+
+Serving Tanzania, Kenya, Uganda, Rwanda, Burundi, South Sudan and DR Congo.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<img src="{% static 'images/images4.jpg' %}" class="about-image">
+
+</div>
+
+<div class="col-lg-6">
+
+<h2 class="section-title">
+
+About RLB-AM
+
+</h2>
+
+<p class="mt-4">
+
+Established in 2025, RLB-AM Construction & Real Estate Ltd. is a fast-growing engineering and construction company headquartered in Dodoma, Tanzania.
+
+</p>
+
+<p>
+
+We specialize in building construction, civil engineering, road construction, heavy equipment rental, infrastructure development, real estate solutions and professional subcontracting while maintaining the highest standards of safety, quality and innovation.
+
+</p>
+
+<div class="row mt-4">
+
+<div class="col-6">
+
+<h5>
+
+<i class="fas fa-check-circle text-warning"></i>
+
+Quality Assurance
+
+</h5>
+
+<h5>
+
+<i class="fas fa-check-circle text-warning"></i>
+
+Professional Engineers
+
+</h5>
+
+</div>
+
+<div class="col-6">
+
+<h5>
+
+<i class="fas fa-check-circle text-warning"></i>
+
+Modern Equipment
+
+</h5>
+
+<h5>
+
+<i class="fas fa-check-circle text-warning"></i>
+
+On-Time Delivery
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- OUR CORE SERVICES -->
+<!-- ========================= -->
+
+<section id="services" class="bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+                Our Core Services
+            </h2>
+
+            <p class="lead text-muted">
+                Delivering professional construction and engineering solutions across East Africa.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow h-100 hover-card">
+
+                    <img src="{% static 'images/images.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <i class="fas fa-building fa-3x text-warning mb-3"></i>
+
+                        <h4>Building Construction</h4>
+
+                        <p>
+
+                            Residential, commercial, industrial and institutional building projects executed to international standards.
+
+                        </p>
+
+                        <a href="#" class="btn btn-outline-warning">
+
+                            Learn More
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow h-100 hover-card">
+
+                    <img src="{% static 'images/images3.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <i class="fas fa-road fa-3x text-warning mb-3"></i>
+
+                        <h4>Civil Engineering</h4>
+
+                        <p>
+
+                            Roads, drainage systems, bridges, foundations and infrastructure development.
+
+                        </p>
+
+                        <a href="#" class="btn btn-outline-warning">
+
+                            Learn More
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow h-100 hover-card">
+
+                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <i class="fas fa-truck-monster fa-3x text-warning mb-3"></i>
+
+                        <h4>Heavy Equipment Rental</h4>
+
+                        <p>
+
+                            Reliable construction equipment available for short and long-term hire.
+
+                        </p>
+
+                        <a href="#" class="btn btn-outline-warning">
+
+                            Learn More
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow h-100 hover-card">
+
+                    <img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <i class="fas fa-city fa-3x text-warning mb-3"></i>
+
+                        <h4>Real Estate Development</h4>
+
+                        <p>
+
+                            Land acquisition, property development and investment opportunities.
+
+                        </p>
+
+                        <a href="#" class="btn btn-outline-warning">
+
+                            Learn More
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow h-100 hover-card">
+
+                    <img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <i class="fas fa-hard-hat fa-3x text-warning mb-3"></i>
+
+                        <h4>Road Construction</h4>
+
+                        <p>
+
+                            Complete road construction solutions from planning to final surfacing.
+
+                        </p>
+
+                        <a href="#" class="btn btn-outline-warning">
+
+                            Learn More
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow h-100 hover-card">
+
+                    <img src="{% static 'images/images.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
+
+                        <h4>Construction Consultancy</h4>
+
+                        <p>
+
+                            Project management, supervision, planning and professional subcontracting services.
+
+                        </p>
+
+                        <a href="#" class="btn btn-outline-warning">
+
+                            Learn More
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- EQUIPMENT FLEET -->
+<!-- ========================= -->
+
+<section id="equipment">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+
+                Heavy Equipment Fleet
+
+            </h2>
+
+            <p class="lead text-muted">
+
+                Modern machinery ready for projects of every size.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Excavator</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Wheel Loader</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/images3.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Bulldozer</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/images4.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Dump Truck</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/images.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Motor Grader</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/images3.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Concrete Mixer</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Roller Compactor</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="position-relative overflow-hidden rounded shadow">
+
+                    <img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="img-fluid">
+
+                    <div class="p-3 bg-dark text-white text-center">
+
+                        <h5>Crawler Crane</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- WHY CHOOSE US -->
+<!-- ============================= -->
+
+<section class="bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+                Why Choose RLB-AM
+            </h2>
+
+            <p class="lead text-muted">
+                Excellence, Safety and Quality in Every Project.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-user-tie highlight-icon"></i>
+                    <h5>Experienced Engineers</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-truck-monster highlight-icon"></i>
+                    <h5>Modern Equipment</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-coins highlight-icon"></i>
+                    <h5>Competitive Pricing</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-shield-alt highlight-icon"></i>
+                    <h5>Safety First</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-clock highlight-icon"></i>
+                    <h5>On-Time Delivery</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-award highlight-icon"></i>
+                    <h5>Quality Assurance</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-users highlight-icon"></i>
+                    <h5>Skilled Workforce</h5>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="highlight-card">
+                    <i class="fas fa-earth-africa highlight-icon"></i>
+                    <h5>East Africa Coverage</h5>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- FEATURED PROJECTS -->
+<!-- ============================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+                Featured Projects
+            </h2>
+
+            <p class="lead text-muted">
+                Delivering quality infrastructure and construction projects.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow hover-card">
+
+                    <img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h4>Commercial Building</h4>
+
+                        <p><strong>Location:</strong> Dodoma</p>
+
+                        <p><strong>Category:</strong> Building Construction</p>
+
+                        <p><strong>Status:</strong> Completed</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow hover-card">
+
+                    <img src="{% static 'images/images3.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h4>Road Development</h4>
+
+                        <p><strong>Location:</strong> Tanzania</p>
+
+                        <p><strong>Category:</strong> Civil Engineering</p>
+
+                        <p><strong>Status:</strong> Completed</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow hover-card">
+
+                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h4>Infrastructure Project</h4>
+
+                        <p><strong>Location:</strong> East Africa</p>
+
+                        <p><strong>Category:</strong> Infrastructure</p>
+
+                        <p><strong>Status:</strong> Ongoing</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- EAST AFRICA COVERAGE -->
+<!-- ============================= -->
+
+<section class="bg-dark text-white">
+
+    <div class="container text-center">
+
+        <h2 class="display-5 fw-bold mb-4">
+
+            East Africa Coverage
+
+        </h2>
+
+        <p class="lead mb-5">
+
+            Delivering construction excellence across the region.
+
+        </p>
+
+        <div class="row">
+
+            <div class="col-md-3 mb-4">
+                <h4>🇹🇿 Tanzania</h4>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h4>🇰🇪 Kenya</h4>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h4>🇺🇬 Uganda</h4>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h4>🇷🇼 Rwanda</h4>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h4>🇧🇮 Burundi</h4>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h4>🇸🇸 South Sudan</h4>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h4>🇨🇩 DR Congo</h4>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- COMPANY STATISTICS -->
+<!-- ============================= -->
+
+<section>
+
+<div class="container">
+
+<div class="row text-center">
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<h2 class="counter text-warning" data-target="15">0</h2>
+
+<h5>Professional Engineers</h5>
+
+</div>
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<h2 class="counter text-warning" data-target="30">0</h2>
+
+<h5>Machines</h5>
+
+</div>
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<h2 class="counter text-warning" data-target="100">0</h2>
+
+<h5>Clients</h5>
+
+</div>
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<h2 class="counter text-warning" data-target="50">0</h2>
+
+<h5>Projects</h5>
+
+</div>
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<h2 class="counter text-warning" data-target="7">0</h2>
+
+<h5>Countries</h5>
+
+</div>
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<h2>100%</h2>
+
+<h5>Commitment</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================================= -->
+<!-- WORKING PROCESS -->
+<!-- ================================= -->
+
+<section class="bg-light">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+Our Working Process
+</h2>
+
+<p class="lead text-muted">
+Simple. Transparent. Professional.
+</p>
+
+</div>
+
+<div class="row text-center">
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-comments"></i>
+</div>
+<h5>Consultation</h5>
+</div>
+</div>
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-map-marked-alt"></i>
+</div>
+<h5>Site Visit</h5>
+</div>
+</div>
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-file-invoice-dollar"></i>
+</div>
+<h5>Quotation</h5>
+</div>
+</div>
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-drafting-compass"></i>
+</div>
+<h5>Planning</h5>
+</div>
+</div>
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-hard-hat"></i>
+</div>
+<h5>Execution</h5>
+</div>
+</div>
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-clipboard-check"></i>
+</div>
+<h5>Inspection</h5>
+</div>
+</div>
+
+<div class="col">
+<div class="p-4">
+<div class="display-4 text-warning mb-3">
+<i class="fas fa-check-circle"></i>
+</div>
+<h5>Completion</h5>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================================= -->
+<!-- TESTIMONIALS -->
+<!-- ================================= -->
+
+<section>
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+Client Testimonials
+</h2>
+
+</div>
+
+<div class="row">
+
+<div class="col-lg-4 mb-4">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body p-4">
+
+<div class="text-warning mb-3">
+★★★★★
+</div>
+
+<p>
+
+RLB-AM completed our commercial building ahead of schedule while maintaining exceptional quality.
+
+</p>
+
+<h6 class="mt-4 mb-0">
+Commercial Client
+</h6>
+
+<small class="text-muted">
+Dodoma
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 mb-4">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body p-4">
+
+<div class="text-warning mb-3">
+★★★★★
+</div>
+
+<p>
+
+Professional engineers, modern equipment and excellent communication throughout the project.
+
+</p>
+
+<h6 class="mt-4 mb-0">
+Infrastructure Client
+</h6>
+
+<small class="text-muted">
+Tanzania
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 mb-4">
+
+<div class="card border-0 shadow h-100">
+
+<div class="card-body p-4">
+
+<div class="text-warning mb-3">
+★★★★★
+</div>
+
+<p>
+
+Reliable heavy equipment with experienced operators. Highly recommended.
+
+</p>
+
+<h6 class="mt-4 mb-0">
+Equipment Hire Client
+</h6>
+
+<small class="text-muted">
+East Africa
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================================= -->
+<!-- CONTACT -->
+<!-- ================================= -->
+
+<section id="contact" class="bg-dark text-white">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h2 class="display-5 fw-bold mb-4">
+
+Contact RLB-AM
+
+</h2>
+
+<p>
+
+<strong>Head Office</strong>
+
+<br>
+
+RP8J+9V
+
+<br>
+
+Dodoma
+
+<br>
+
+Tanzania
+
+</p>
+
+<p>
+
+<strong>Phone</strong>
+
+<br>
+
+0621 009 999
+
+<br>
+
+0742 249 999
+
+</p>
+
+<p>
+
+<strong>Email</strong>
+
+<br>
+
+rlbamconstructionandrealestate@gmail.com
+
+</p>
+
+<p>
+
+<strong>Business Hours</strong>
+
+<br>
+
+Monday - Friday
+
+08:00 - 18:00
+
+<br>
+
+Saturday
+
+08:00 - 14:00
+
+</p>
+
+<a href="{% url 'core:contact' %}" class="btn btn-warning btn-lg mt-3">
+
+Request Quotation
+
+</a>
+
+</div>
+
+<div class="col-lg-6">
+
+<img src="{% static 'images/images4.jpg' %}" class="img-fluid rounded shadow">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+const counters=document.querySelectorAll(".counter");
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+const counter=entry.target;
+
+const target=+counter.dataset.target;
+
+let count=0;
+
+const update=()=>{
+
+count+=Math.ceil(target/100);
+
+if(count<target){
+
+counter.innerText=count;
+
+requestAnimationFrame(update);
+
+}else{
+
+counter.innerText=target+"+";
+
+}
+
+}
+
+update();
+
+observer.unobserve(counter);
+
+}
+
+});
+
+});
+
+counters.forEach(counter=>observer.observe(counter));
+
+window.addEventListener("scroll",function(){
+
+const nav=document.querySelector(".navbar");
+
+if(nav){
+
+if(window.scrollY>50){
+
+nav.classList.add("shadow");
+
+}else{
+
+nav.classList.remove("shadow");
+
+}
+
+}
+
+});
+
+</script>
+
+{% endblock %}
