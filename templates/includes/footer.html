@@ -1,222 +1,184 @@
 {% load static %}
 
-<footer style="background:#081428;" class="text-white">
+<footer class="footer">
 
-    <div class="container">
+<div class="container">
 
-        <div class="row gy-5 py-5">
+<div class="row gy-5">
 
-            <!-- Company -->
+<div class="col-lg-4">
 
-            <div class="col-lg-4">
+<div class="d-flex align-items-center mb-3">
 
-                <h3 class="fw-bold mb-4">
+<img src="{% static 'images/favicon.png' %}" width="55" class="me-3">
 
-                    <span class="text-warning">RLB-AM</span>
+<div>
 
-                    Construction & Real Estate Ltd.
+<h3 class="mb-0">
+<span class="text-warning">RLB-AM</span>
+</h3>
 
-                </h3>
+<small class="text-secondary">
+Construction & Real Estate Ltd.
+</small>
 
-                <p class="text-light">
+</div>
 
-                    Established in 2025, RLB-AM Construction & Real Estate Ltd. is a professional engineering and construction company delivering building construction, civil engineering, heavy equipment rental, infrastructure development, road construction and real estate solutions across East Africa.
+</div>
 
-                </p>
+<p class="footer-text">
 
-                <div class="mt-4">
+Building Construction, Civil Engineering, Heavy Equipment Rental, Road Construction, Infrastructure Development and Real Estate solutions across East Africa.
 
-                    <a href="#" class="btn btn-outline-warning btn-sm rounded-circle me-2">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
+</p>
 
-                    <a href="https://www.instagram.com/rlbamconstruction?igsh=MTRjYWd0YTI3bGE="
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            class="btn btn-outline-warning btn-sm rounded-circle me-2">
+<div class="mt-4">
 
-                        <i class="fab fa-instagram"></i>
+<a href="https://www.instagram.com/rlbamconstruction?igsh=MTRjYWd0YTI3bGE=" target="_blank" class="social-btn">
+<i class="fab fa-instagram"></i>
+</a>
 
-                    </a>
+<a href="https://www.linkedin.com/in/rlb-am-construction-and-real-estate-ltd-18067a422" target="_blank" class="social-btn">
+<i class="fab fa-linkedin-in"></i>
+</a>
 
-                    <a href="https://www.linkedin.com/in/rlb-am-construction-and-real-estate-ltd-18067a422"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            class="btn btn-outline-warning btn-sm rounded-circle me-2">
+<a href="https://youtube.com/@rlb-amconstructionandrealestat?si=XmUDaOV5RH3haXaK" target="_blank" class="social-btn">
+<i class="fab fa-youtube"></i>
+</a>
 
-                        <i class="fab fa-linkedin-in"></i>
+<a href="https://wa.me/255621009999" target="_blank" class="social-btn">
+<i class="fab fa-whatsapp"></i>
+</a>
 
-                    </a>
+</div>
 
-                    <a href="https://youtube.com/@rlb-amconstructionandrealestat?si=XmUDaOV5RH3haXaK"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            class="btn btn-outline-warning btn-sm rounded-circle me-2">
+</div>
 
-                         <i class="fab fa-youtube"></i>
-                    </a>
+<div class="col-lg-2">
 
-                </div>
+<h5>Company</h5>
 
-            </div>
+<ul class="footer-links">
 
-            <!-- Company -->
+<li><a href="{% url 'core:home' %}">Home</a></li>
+<li><a href="{% url 'core:home' %}#about">About</a></li>
+<li><a href="{% url 'core:home' %}#services">Services</a></li>
+<li><a href="{% url 'core:home' %}#projects">Projects</a></li>
+<li><a href="{% url 'core:home' %}#contact">Contact</a></li>
 
-            <div class="col-lg-2 col-md-6">
+</ul>
 
-                <h5 class="text-warning mb-4">
+</div>
 
-                    Company
+<div class="col-lg-3">
 
-                </h5>
+<h5>Our Services</h5>
 
-                <ul class="list-unstyled">
+<ul class="footer-links">
 
-                    <li class="mb-2">
-                        <a href="{% url 'core:home' %}" class="footer-link">Home</a>
-                    </li>
+<li>Building Construction</li>
+<li>Civil Engineering</li>
+<li>Heavy Equipment Rental</li>
+<li>Road Construction</li>
+<li>Infrastructure Development</li>
+<li>Real Estate Development</li>
 
-                    <li class="mb-2">
-                        <a href="{% url 'core:about' %}" class="footer-link">About Us</a>
-                    </li>
+</ul>
 
-                    <li class="mb-2">
-                        <a href="{% url 'core:home' %}#services" class="footer-link">
-                        Services
-                        </a>
-                    </li>
+</div>
 
-                    <li class="mb-2">
-                        <a href="{% url 'core:home' %}#projects" class="footer-link">Projects</a>
-                    </li>
+<div class="col-lg-3">
 
-                    <li class="mb-2">
-                        <a href="{% url 'core:home' %}#contact" class="footer-link">Contact</a>
-                    </li>
+<h5>Contact</h5>
 
-                </ul>
+<p><i class="fas fa-location-dot text-warning me-2"></i>Dodoma, Tanzania</p>
 
-            </div>
+<p><i class="fas fa-phone text-warning me-2"></i>+255 621 009 999</p>
 
-            <!-- Services -->
+<p><i class="fas fa-phone text-warning me-2"></i>+255 742 249 999</p>
 
-            <div class="col-lg-3 col-md-6">
+<p><i class="fas fa-envelope text-warning me-2"></i>rlbamconstructionandrealestate@gmail.com</p>
 
-                <h5 class="text-warning mb-4">
+<a href="{% url 'core:quote' %}" class="btn btn-warning rounded-pill mt-3">
 
-                    Services
+Request Quotation
 
-                </h5>
+</a>
 
-                <ul class="list-unstyled">
+</div>
 
-                    <li class="mb-2">Building Construction</li>
+</div>
 
-                    <li class="mb-2">Civil Engineering</li>
+<hr class="my-5 text-secondary">
 
-                    <li class="mb-2">Heavy Equipment Rental</li>
+<div class="row align-items-center">
 
-                    <li class="mb-2">Road Construction</li>
+<div class="col-md-6">
 
-                    <li class="mb-2">Infrastructure Development</li>
+© {% now "Y" %} RLB-AM Construction & Real Estate Ltd.
 
-                    <li class="mb-2">Real Estate Development</li>
+</div>
 
-                    <li class="mb-2">Construction Consultancy</li>
+<div class="col-md-6 text-md-end">
 
-                </ul>
+Building East Africa's Future.
 
-            </div>
+</div>
 
-            <!-- Contact -->
+</div>
 
-            <div class="col-lg-3">
-
-                <h5 class="text-warning mb-4">
-
-                    Contact Us
-
-                </h5>
-
-                <p>
-
-                    <i class="fas fa-map-marker-alt text-warning me-2"></i>
-
-                    RP8J+9V, Dodoma, Tanzania
-
-                </p>
-
-                <p>
-
-                    <i class="fas fa-phone text-warning me-2"></i>
-
-                    +255 621 009 999
-
-                </p>
-
-                <p>
-
-                    <i class="fas fa-phone text-warning me-2"></i>
-
-                    +255 742 249 999
-
-                </p>
-
-                <p>
-
-                    <i class="fas fa-envelope text-warning me-2"></i>
-
-                    rlbamconstructionandrealestate@gmail.com
-
-                </p>
-
-                <a href="{% url 'core:contact' %}"
-
-                   class="btn btn-warning rounded-pill mt-3">
-
-                    Request Quotation
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <hr class="border-secondary">
-
-        <div class="row py-3">
-
-            <div class="col-lg-6">
-
-                <small>
-
-                    © 2026 RLB-AM Construction & Real Estate Ltd. All Rights Reserved.
-
-                </small>
-
-            </div>
-
-            <div class="col-lg-6 text-lg-end">
-
-                <small>
-
-                    Building East Africa's Future.
-
-                </small>
-
-            </div>
-
-        </div>
-
-    </div>
+</div>
 
 </footer>
 
 <style>
 
-.footer-link{
+.footer{
 
-color:#d5d5d5;
+background:#081428;
+
+color:#d9d9d9;
+
+padding:80px 0 30px;
+
+}
+
+.footer h3,
+.footer h5{
+
+color:#fff;
+
+margin-bottom:20px;
+
+font-weight:700;
+
+}
+
+.footer-text{
+
+line-height:1.8;
+
+}
+
+.footer-links{
+
+list-style:none;
+
+padding:0;
+
+margin:0;
+
+}
+
+.footer-links li{
+
+margin-bottom:12px;
+
+}
+
+.footer-links a{
+
+color:#d6d6d6;
 
 text-decoration:none;
 
@@ -224,24 +186,51 @@ transition:.3s;
 
 }
 
-.footer-link:hover{
+.footer-links a:hover{
 
 color:#D4AF37;
 
-padding-left:6px;
+padding-left:8px;
 
 }
 
-footer p,
-footer li{
+.social-btn{
 
-color:#d6d6d6;
+width:46px;
+
+height:46px;
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.08);
+
+color:#fff;
+
+margin-right:10px;
+
+transition:.35s;
 
 }
 
-footer h5{
+.social-btn:hover{
 
-font-weight:700;
+background:#D4AF37;
+
+color:#081428;
+
+transform:translateY(-5px);
+
+}
+
+.footer p{
+
+margin-bottom:14px;
 
 }
 

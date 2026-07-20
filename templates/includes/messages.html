@@ -1,21 +1,151 @@
 {% if messages %}
-    <div class="container mt-3">
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
-                {% if message.tags == 'success' %}
-                    <i class="fas fa-check-circle me-2"></i>
-                {% elif message.tags == 'error' or message.tags == 'danger' %}
-                    <i class="fas fa-exclamation-circle me-2"></i>
-                {% elif message.tags == 'warning' %}
-                    <i class="fas fa-exclamation-triangle me-2"></i>
+<div class="container mt-4">
+
+    {% for message in messages %}
+
+    <div class="alert custom-alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show d-flex align-items-start mb-3" role="alert">
+
+        <div class="alert-icon me-3">
+
+            {% if message.tags == "success" %}
+                <i class="fas fa-circle-check"></i>
+
+            {% elif message.tags == "error" or message.tags == "danger" %}
+                <i class="fas fa-circle-xmark"></i>
+
+            {% elif message.tags == "warning" %}
+                <i class="fas fa-triangle-exclamation"></i>
+
+            {% else %}
+                <i class="fas fa-circle-info"></i>
+
+            {% endif %}
+
+        </div>
+
+        <div class="flex-grow-1">
+
+            <strong class="d-block mb-1">
+
+                {% if message.tags == "success" %}
+                    Success
+
+                {% elif message.tags == "error" or message.tags == "danger" %}
+                    Error
+
+                {% elif message.tags == "warning" %}
+                    Warning
+
                 {% else %}
-                    <i class="fas fa-info-circle me-2"></i>
+                    Information
+
                 {% endif %}
-                
-                <div>{{ message }}</div>
-                
-                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        {% endfor %}
+
+            </strong>
+
+            {{ message }}
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-close ms-3"
+            data-bs-dismiss="alert"
+            aria-label="Close">
+        </button>
+
     </div>
+
+    {% endfor %}
+
+</div>
+
+<style>
+
+.custom-alert{
+    border:none;
+    border-radius:14px;
+    padding:18px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    animation:slideDown .45s ease;
+}
+
+.custom-alert .alert-icon{
+    font-size:24px;
+    width:36px;
+    text-align:center;
+}
+
+.alert-success{
+    border-left:6px solid #198754;
+}
+
+.alert-success .alert-icon{
+    color:#198754;
+}
+
+.alert-danger,
+.alert-error{
+    border-left:6px solid #dc3545;
+}
+
+.alert-danger .alert-icon,
+.alert-error .alert-icon{
+    color:#dc3545;
+}
+
+.alert-warning{
+    border-left:6px solid #ffc107;
+}
+
+.alert-warning .alert-icon{
+    color:#ffc107;
+}
+
+.alert-info{
+    border-left:6px solid #0dcaf0;
+}
+
+.alert-info .alert-icon{
+    color:#0dcaf0;
+}
+
+@keyframes slideDown{
+
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const alerts = document.querySelectorAll(".custom-alert");
+
+    alerts.forEach(function(alert){
+
+        setTimeout(function(){
+
+            const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+
+            bsAlert.close();
+
+        }, 5000);
+
+    });
+
+});
+
+</script>
+
 {% endif %}

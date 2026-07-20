@@ -1,53 +1,320 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}Our Projects - RLB-AM Construction{% endblock %}
+{% block title %}Our Projects | RLB-AM Construction & Real Estate Ltd.{% endblock %}
 
 {% block content %}
-<section id="projects" class="py-5 bg-light">
-    <div class="container py-5">
-        <div class="text-center mb-5">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="lead text-muted">Delivering excellence across East Africa</p>
-        </div>
 
-        <div class="row g-4">
-            <div class="col-lg-4 col-md-6">
-                <div class="card border-0 shadow h-100 hover-card">
-                    <img src="{% static 'images/images4.jpg' %}" class="card-img-top">
-                    <div class="card-body">
-                        <h4>Horizon Plaza</h4>
-                        <p><strong>Location:</strong> Dodoma</p>
-                        <p><strong>Category:</strong> Commercial Building</p>
-                        <p><strong>Status:</strong> Completed</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="card border-0 shadow h-100 hover-card">
-                    <img src="{% static 'images/images3.jpg' %}" class="card-img-top">
-                    <div class="card-body">
-                        <h4>Major Road Upgrade</h4>
-                        <p><strong>Location:</strong> Tanzania</p>
-                        <p><strong>Category:</strong> Civil Engineering</p>
-                        <p><strong>Status:</strong> Completed</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="card border-0 shadow h-100 hover-card">
-                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
-                    <div class="card-body">
-                        <h4>Luxury Villa Estate</h4>
-                        <p><strong>Location:</strong> Arusha</p>
-                        <p><strong>Category:</strong> Real Estate</p>
-                        <p><strong>Status:</strong> Ongoing</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="py-5 mt-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h1 class="display-4 fw-bold">
+
+Our Projects
+
+</h1>
+
+<p class="lead text-muted">
+
+Delivering quality construction and engineering projects across East Africa.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-success mb-3">Completed</span>
+
+<h4>Commercial Office Complex</h4>
+
+<p><i class="fas fa-location-dot text-warning me-2"></i>Dodoma, Tanzania</p>
+
+<p class="text-muted">
+
+Construction of a modern commercial office building with premium finishes.
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<span><strong>Category</strong></span>
+
+<span>Commercial Building</span>
+
+</div>
+
+<hr>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Start Similar Project
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<img src="{% static 'images/images3.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-success mb-3">Completed</span>
+
+<h4>Road Infrastructure Project</h4>
+
+<p><i class="fas fa-location-dot text-warning me-2"></i>Tanzania</p>
+
+<p class="text-muted">
+
+Road construction, drainage systems and supporting infrastructure.
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<span><strong>Category</strong></span>
+
+<span>Civil Engineering</span>
+
+</div>
+
+<hr>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Start Similar Project
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-primary mb-3">Ongoing</span>
+
+<h4>Luxury Residential Estate</h4>
+
+<p><i class="fas fa-location-dot text-warning me-2"></i>Arusha, Tanzania</p>
+
+<p class="text-muted">
+
+Modern residential development with premium infrastructure and utilities.
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<span><strong>Category</strong></span>
+
+<span>Real Estate</span>
+
+</div>
+
+<hr>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Start Similar Project
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<img src="{% static 'images/images.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-success mb-3">Completed</span>
+
+<h4>Industrial Warehouse</h4>
+
+<p><i class="fas fa-location-dot text-warning me-2"></i>Morogoro</p>
+
+<p class="text-muted">
+
+Large-scale industrial warehouse construction for logistics operations.
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<span><strong>Category</strong></span>
+
+<span>Industrial</span>
+
+</div>
+
+<hr>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Start Similar Project
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-success mb-3">Completed</span>
+
+<h4>Bridge Construction</h4>
+
+<p><i class="fas fa-location-dot text-warning me-2"></i>Mbeya</p>
+
+<p class="text-muted">
+
+Bridge engineering and transport infrastructure development.
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<span><strong>Category</strong></span>
+
+<span>Infrastructure</span>
+
+</div>
+
+<hr>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Start Similar Project
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card border-0 shadow h-100">
+
+<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<span class="badge bg-primary mb-3">Ongoing</span>
+
+<h4>Regional Highway Project</h4>
+
+<p><i class="fas fa-location-dot text-warning me-2"></i>East Africa</p>
+
+<p class="text-muted">
+
+Highway construction supported by our modern heavy equipment fleet.
+
+</p>
+
+<div class="d-flex justify-content-between">
+
+<span><strong>Category</strong></span>
+
+<span>Road Construction</span>
+
+</div>
+
+<hr>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Start Similar Project
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
+
+<section class="py-5 bg-dark text-white">
+
+<div class="container text-center">
+
+<h2 class="fw-bold mb-3">
+
+Let's Build Your Next Project
+
+</h2>
+
+<p class="lead mb-4">
+
+From planning to completion, RLB-AM delivers quality, safety and excellence.
+
+</p>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning btn-lg px-5 me-3">
+
+Request Quotation
+
+</a>
+
+<a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg px-5">
+
+Contact Us
+
+</a>
+
+</div>
+
+</section>
+
 {% endblock %}

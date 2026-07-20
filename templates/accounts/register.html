@@ -1,78 +1,378 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
 
-{% block title %}Create Account - RLB-AM{% endblock %}
+{% block title %}Create Account | RLB-AM Construction & Real Estate Ltd{% endblock %}
+
+{% block extra_css %}
+<style>
+
+.register-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:60px 0;
+    background:
+        linear-gradient(rgba(8,25,49,.85), rgba(8,25,49,.85)),
+        url("{% static 'images/heavy-construction-equipment.jpg' %}") center center/cover no-repeat;
+}
+
+.register-card{
+    background:rgba(255,255,255,.97);
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    backdrop-filter:blur(12px);
+    box-shadow:0 30px 80px rgba(0,0,0,.25);
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+}
+
+.form-label{
+    font-weight:600;
+}
+
+.input-group-text{
+    background:#fff;
+    border-right:none;
+}
+
+.input-group .form-control{
+    height:54px;
+    border-left:none;
+}
+
+.input-group:focus-within{
+    box-shadow:0 0 0 .2rem rgba(255,193,7,.25);
+    border-radius:12px;
+}
+
+.input-group:focus-within .input-group-text{
+    border-color:#ffc107;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    border-color:#ffc107;
+}
+
+.password-toggle{
+    background:#fff;
+    border-left:none;
+    cursor:pointer;
+}
+
+.password-toggle:hover{
+    background:#f8f9fa;
+}
+
+.btn-register{
+    height:56px;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn-register:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(255,193,7,.35);
+}
+
+.password-note{
+    font-size:.9rem;
+    color:#6c757d;
+}
+
+.register-footer a{
+    text-decoration:none;
+}
+
+.register-footer a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:768px){
+
+.register-section{
+    padding:30px 15px;
+}
+
+.register-card .card-body{
+    padding:35px 25px;
+}
+
+}
+
+</style>
+{% endblock %}
 
 {% block content %}
 
-<section class="py-5">
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-6 col-md-8">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-5">
-                        <h2 class="text-center fw-bold mb-4">Create Your Account</h2>
-                        <p class="text-center text-muted mb-5">Join RLB-AM and manage your projects effortlessly.</p>
+<section class="register-section">
 
-                        <form method="post" class="needs-validation" novalidate>
-                            {% csrf_token %}
+<div class="container">
 
-                            {% if form.errors %}
-                                <div class="alert alert-danger">
-                                    {% for field in form %}
-                                        {% for error in field.errors %}
-                                            <p>{{ error }}</p>
-                                        {% endfor %}
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
+<div class="row justify-content-center">
 
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    {{ form.first_name.label_tag }}
-                                    {{ form.first_name }}
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    {{ form.last_name.label_tag }}
-                                    {{ form.last_name }}
-                                </div>
-                            </div>
+<div class="col-lg-7">
 
-                            <div class="mb-3">
-                                {{ form.username.label_tag }}
-                                {{ form.username }}
-                            </div>
+<div class="card register-card">
 
-                            <div class="mb-3">
-                                {{ form.email.label_tag }}
-                                {{ form.email }}
-                            </div>
+<div class="card-body p-5">
 
-                            <div class="mb-3">
-                                {{ form.password1.label_tag }}
-                                {{ form.password1 }}
-                            </div>
+<div class="text-center mb-4">
 
-                            <div class="mb-4">
-                                {{ form.password2.label_tag }}
-                                {{ form.password2 }}
-                            </div>
+<img
+src="{% static 'images/logo.png' %}"
+class="logo mb-3"
+alt="RLB-AM Logo">
 
-                            <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold py-3">
-                                Create Account
-                            </button>
-                        </form>
+<h2 class="fw-bold">
+Create Your Account
+</h2>
 
-                        <div class="text-center mt-4">
-                            <p class="mb-0">
-                                Already have an account? 
-                                <a href="{% url 'accounts:login' %}" class="text-warning fw-semibold">Login here</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<p class="text-muted">
+Join RLB-AM Construction & Real Estate Ltd
+</p>
+
+</div>
+
+{% include "partials/messages.html" %}
+
+<form method="post" id="registerForm">
+
+{% csrf_token %}
+
+{% if form.errors %}
+
+<div class="alert alert-danger">
+
+{% for field in form %}
+    {% for error in field.errors %}
+        <div>{{ error }}</div>
+    {% endfor %}
+{% endfor %}
+
+{% for error in form.non_field_errors %}
+    <div>{{ error }}</div>
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">First Name</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fas fa-user"></i>
+</span>
+
+{{ form.first_name }}
+
+</div>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Last Name</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fas fa-user"></i>
+</span>
+
+{{ form.last_name }}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Username</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fas fa-at"></i>
+</span>
+
+{{ form.username }}
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Email Address</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fas fa-envelope"></i>
+</span>
+
+{{ form.email }}
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Password</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fas fa-lock"></i>
+</span>
+
+{{ form.password1 }}
+
+<button
+type="button"
+class="input-group-text password-toggle"
+onclick="togglePassword('id_password1','icon1')">
+
+<i id="icon1" class="fas fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Confirm Password</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fas fa-lock"></i>
+</span>
+
+{{ form.password2 }}
+
+<button
+type="button"
+class="input-group-text password-toggle"
+onclick="togglePassword('id_password2','icon2')">
+
+<i id="icon2" class="fas fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="password-note mb-4">
+
+<i class="fas fa-circle-info me-1"></i>
+
+Use at least 8 characters with uppercase letters, lowercase letters, and numbers.
+
+</div>
+
+<button
+id="registerButton"
+type="submit"
+class="btn btn-warning btn-register w-100">
+
+<i class="fas fa-user-plus me-2"></i>
+
+Create Account
+
+</button>
+
+</form>
+
+<hr class="my-4">
+
+<div class="text-center register-footer">
+
+<p class="mb-0">
+
+Already have an account?
+
+<a href="{% url 'accounts:login' %}"
+class="fw-bold text-warning">
+
+Sign In
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+function togglePassword(field,icon){
+
+const password=document.getElementById(field);
+
+const eye=document.getElementById(icon);
+
+if(password.type==="password"){
+
+password.type="text";
+
+eye.classList.replace("fa-eye","fa-eye-slash");
+
+}else{
+
+password.type="password";
+
+eye.classList.replace("fa-eye-slash","fa-eye");
+
+}
+
+}
+
+document.getElementById("registerForm").addEventListener("submit",function(){
+
+const btn=document.getElementById("registerButton");
+
+btn.disabled=true;
+
+btn.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+
+});
+
+</script>
 
 {% endblock %}

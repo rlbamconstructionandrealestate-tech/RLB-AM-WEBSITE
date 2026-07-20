@@ -1,63 +1,327 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
 
-{% block title %}Login - RLB-AM{% endblock %}
+{% block title %}Login | RLB-AM Construction & Real Estate Ltd{% endblock %}
+
+{% block extra_css %}
+<style>
+
+.login-section{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(8,25,49,.85), rgba(8,25,49,.85)),
+        url("{% static 'images/heavy-construction-equipment.jpg' %}") center center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    padding:60px 0;
+}
+
+.login-card{
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(10px);
+    border:none;
+    border-radius:20px;
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+}
+
+.login-logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+}
+
+.form-label{
+    font-weight:600;
+}
+
+.input-group{
+    border-radius:12px;
+}
+
+.input-group-text{
+    background:#fff;
+    border-right:none;
+}
+
+.input-group .form-control{
+    height:56px;
+    border-left:none;
+}
+
+.input-group:focus-within{
+    box-shadow:0 0 0 .2rem rgba(255,193,7,.25);
+}
+
+.input-group:focus-within .input-group-text{
+    border-color:#ffc107;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    border-color:#ffc107;
+}
+
+.password-toggle{
+    background:#fff;
+    border-left:none;
+    cursor:pointer;
+}
+
+.password-toggle:hover{
+    background:#f8f9fa;
+}
+
+.btn-login{
+    height:56px;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn-login:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(255,193,7,.35);
+}
+
+.login-footer a{
+    text-decoration:none;
+}
+
+.login-footer a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:768px){
+
+.login-section{
+    padding:30px 15px;
+}
+
+.login-card .card-body{
+    padding:35px 25px;
+}
+
+}
+
+</style>
+{% endblock %}
 
 {% block content %}
 
-<section class="py-5">
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-5 col-md-7">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-5">
-                        <h2 class="text-center fw-bold mb-4">Welcome Back</h2>
-                        <p class="text-center text-muted mb-5">Sign in to access your dashboard</p>
+<section class="login-section">
 
-                        <form method="post" class="needs-validation" novalidate>
-                            {% csrf_token %}
+<div class="container">
 
-                            {% if form.errors %}
-                                <div class="alert alert-danger">
-                                    {% for error in form.non_field_errors %}
-                                        <p>{{ error }}</p>
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
+<div class="row justify-content-center">
 
-                            <div class="mb-3">
-                                {{ form.username.label_tag }}
-                                {{ form.username }}
-                            </div>
+<div class="col-lg-5 col-md-7">
 
-                            <div class="mb-4">
-                                {{ form.password.label_tag }}
-                                {{ form.password }}
-                            </div>
+<div class="card login-card">
 
-                            <div class="d-flex justify-content-between align-items-center mb-4">
-                                <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="remember">
-                                    <label class="form-check-label" for="remember">Remember me</label>
-                                </div>
-                                <a href="#" class="text-warning text-decoration-none">Forgot Password?</a>
-                            </div>
+<div class="card-body p-5">
 
-                            <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold py-3 mb-3">
-                                Login
-                            </button>
-                        </form>
+<div class="text-center mb-4">
 
-                        <div class="text-center">
-                            <p class="mb-0">
-                                Don't have an account? 
-                                <a href="{% url 'accounts:register' %}" class="text-warning fw-semibold">Register here</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<img
+src="{% static 'images/logo.png' %}"
+class="login-logo mb-3"
+alt="RLB-AM Logo">
+
+<h2 class="fw-bold">
+Welcome Back
+</h2>
+
+<p class="text-muted">
+Sign in to access your RLB-AM account.
+</p>
+
+</div>
+
+{% include "partials/messages.html" %}
+
+<form method="post" id="loginForm">
+
+{% csrf_token %}
+
+{% if form.non_field_errors %}
+
+<div class="alert alert-danger">
+
+{{ form.non_field_errors }}
+
+</div>
+
+{% endif %}
+
+<div class="mb-4">
+
+<label class="form-label">
+Username
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+
+<i class="fas fa-user"></i>
+
+</span>
+
+{{ form.username }}
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+Password
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+
+<i class="fas fa-lock"></i>
+
+</span>
+
+{{ form.password }}
+
+<button
+type="button"
+class="input-group-text password-toggle"
+id="togglePassword">
+
+<i
+class="fas fa-eye"
+id="toggleIcon"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div class="form-check">
+
+<input
+class="form-check-input"
+type="checkbox"
+name="remember_me"
+id="remember_me">
+
+<label
+class="form-check-label"
+for="remember_me">
+
+Remember Me
+
+</label>
+
+</div>
+
+<a
+href="{% url 'accounts:password_reset' %}"
+class="text-warning fw-semibold">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<button
+id="loginButton"
+class="btn btn-warning btn-login w-100"
+type="submit">
+
+<i class="fas fa-right-to-bracket me-2"></i>
+
+Login
+
+</button>
+
+</form>
+
+<hr class="my-4">
+
+<div class="text-center login-footer">
+
+<p class="mb-0">
+
+Don't have an account?
+
+<a
+href="{% url 'accounts:register' %}"
+class="fw-bold text-warning">
+
+Create Account
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+document.getElementById("togglePassword").addEventListener("click",function(){
+
+const password=document.getElementById("id_password");
+
+const icon=document.getElementById("toggleIcon");
+
+if(password.type==="password"){
+
+password.type="text";
+
+icon.classList.remove("fa-eye");
+
+icon.classList.add("fa-eye-slash");
+
+}else{
+
+password.type="password";
+
+icon.classList.remove("fa-eye-slash");
+
+icon.classList.add("fa-eye");
+
+}
+
+});
+
+document.getElementById("loginForm").addEventListener("submit",function(){
+
+const btn=document.getElementById("loginButton");
+
+btn.disabled=true;
+
+btn.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Signing In...';
+
+});
+
+</script>
 
 {% endblock %}

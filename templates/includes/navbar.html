@@ -1,107 +1,81 @@
 {% load static %}
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
 
     <div class="container">
 
-        <!-- BRAND -->
-        <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'core:home' %}">
 
-            <span class="text-warning">RLB-AM</span>
-            Construction & Real Estate Ltd.
+            <img src="{% static 'images/favicon.png' %}"
+                 alt="Logo"
+                 width="42"
+                 class="me-2">
+
+            <div>
+
+                <div class="fw-bold brand-title">
+                    <span class="text-warning">RLB-AM</span>
+                </div>
+
+                <small class="brand-subtitle">
+                    Construction & Real Estate Ltd.
+                </small>
+
+            </div>
 
         </a>
 
+        <button class="navbar-toggler shadow-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
 
-        <!-- MOBILE BUTTON -->
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarMenu"
-            aria-controls="navbarMenu"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
-
-            <span class="navbar-toggler-icon"></span>
+            <i class="fas fa-bars"></i>
 
         </button>
 
-
-        <!-- NAVIGATION -->
         <div class="collapse navbar-collapse" id="navbarMenu">
 
-            <ul class="navbar-nav ms-auto align-items-lg-center">
+            <ul class="navbar-nav mx-auto">
 
-
-                <!-- HOME -->
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'core:home' %}">
-                        Home
-                    </a>
+                    <a class="nav-link" href="{% url 'core:home' %}">Home</a>
                 </li>
 
-
-                <!-- ABOUT -->
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'core:home' %}#about">
-                        About
-                    </a>
+                    <a class="nav-link" href="{% url 'core:home' %}#about">About</a>
                 </li>
 
-
-                <!-- SERVICES -->
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'core:home' %}#services">
-                        Services
-                    </a>
+                    <a class="nav-link" href="{% url 'core:home' %}#services">Services</a>
                 </li>
 
-
-                <!-- EQUIPMENT -->
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'core:home' %}#equipment">
-                        Equipment
-                    </a>
+                    <a class="nav-link" href="{% url 'core:home' %}#equipment">Equipment</a>
                 </li>
 
-
-                <!-- PROJECTS -->
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'core:home' %}#projects">
-                        Projects
-                    </a>
+                    <a class="nav-link" href="{% url 'core:home' %}#projects">Projects</a>
                 </li>
 
-
-                <!-- CONTACT -->
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'core:home' %}#contact">
-                        Contact
-                    </a>
+                    <a class="nav-link" href="{% url 'core:home' %}#contact">Contact</a>
                 </li>
-
-
-                <!-- QUOTE BUTTON -->
-                <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
-
-                    <a href="{% url 'core:quote' %}"
-                       class="btn btn-warning rounded-pill px-4 fw-bold">
-
-                        Get Quote
-
-                    </a>
-
-                </li>
-
 
             </ul>
+
+            <div class="d-flex align-items-center">
+
+                <a href="{% url 'core:quote' %}"
+                   class="btn btn-warning px-4 rounded-pill fw-bold">
+
+                    <i class="fas fa-file-signature me-2"></i>
+
+                    Get Quote
+
+                </a>
+
+            </div>
 
         </div>
 
@@ -109,111 +83,158 @@
 
 </nav>
 
-
-
 <style>
 
-.navbar {
+.navbar{
 
-    background: rgba(11,31,58,.15);
+    padding:12px 0;
 
-    backdrop-filter: blur(12px);
+    background:rgba(8,20,40,.35);
 
-    transition: .35s ease;
+    backdrop-filter:blur(16px);
 
-}
+    transition:.35s;
 
-
-.navbar.shadow {
-
-    background:#0B1F3A !important;
+    border-bottom:1px solid rgba(255,255,255,.08);
 
 }
 
+.navbar.shadow{
 
+    background:#081428!important;
 
-.navbar-brand {
+    padding:8px 0;
+
+}
+
+.brand-title{
 
     font-size:1.25rem;
 
-    letter-spacing:.5px;
-
-    max-width:350px;
+    line-height:1;
 
 }
 
+.brand-subtitle{
 
+    color:#d9d9d9;
 
-.nav-link {
+    font-size:.72rem;
 
-    color:#ffffff !important;
+    letter-spacing:.5px;
+
+}
+
+.nav-link{
+
+    color:#fff!important;
 
     font-weight:600;
 
-    margin-left:12px;
+    margin:0 10px;
 
-    transition:.3s ease;
-
-}
-
-
-
-.nav-link:hover {
-
-    color:#D4AF37 !important;
+    position:relative;
 
 }
 
+.nav-link::after{
 
+    content:"";
 
-.btn-warning {
+    position:absolute;
+
+    left:0;
+
+    bottom:2px;
+
+    width:0;
+
+    height:2px;
 
     background:#D4AF37;
 
+    transition:.3s;
+
+}
+
+.nav-link:hover::after,
+
+.nav-link.active::after{
+
+    width:100%;
+
+}
+
+.nav-link:hover{
+
+    color:#D4AF37!important;
+
+}
+
+.navbar-toggler{
+
     border:none;
 
-    color:#0B1F3A;
+    color:#fff;
+
+    font-size:1.4rem;
 
 }
 
+.btn-warning{
 
+    background:#D4AF37;
 
-.btn-warning:hover {
+    color:#081428;
 
-    background:#F59E0B;
+    border:none;
 
-    color:white;
+    font-weight:700;
 
 }
 
+.btn-warning:hover{
 
+    background:#f3bc22;
+
+    transform:translateY(-2px);
+
+}
 
 @media(max-width:991px){
 
+.navbar-collapse{
 
-    .navbar-collapse {
+    margin-top:15px;
 
-        background:#0B1F3A;
+    padding:20px;
 
-        padding:20px;
+    border-radius:15px;
 
-        margin-top:15px;
-
-        border-radius:10px;
-
-    }
-
-
-    .nav-link {
-
-        margin-left:0;
-
-        padding:10px 0;
-
-    }
-
+    background:#081428;
 
 }
 
+.nav-link{
+
+    margin:8px 0;
+
+}
+
+.btn-warning{
+
+    width:100%;
+
+    margin-top:15px;
+
+}
+
+.brand-subtitle{
+
+    display:none;
+
+}
+
+}
 
 </style>

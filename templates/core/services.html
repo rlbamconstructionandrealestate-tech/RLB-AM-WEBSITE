@@ -1,130 +1,400 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Our Services - RLB-AM Construction & Real Estate Ltd{% endblock %}
+{% block title %}Our Services | RLB-AM Construction & Real Estate Ltd{% endblock %}
 
 {% block extra_css %}
 <style>
-    .service-card {
-        transition: all 0.4s ease;
-        border: none;
-        border-radius: 15px;
-        overflow: hidden;
-    }
-    .service-card:hover {
-        transform: translateY(-15px);
-        box-shadow: 0 25px 60px rgba(0,0,0,0.12) !important;
-    }
-    .service-card img {
-        transition: transform 0.5s ease;
-    }
-    .service-card:hover img {
-        transform: scale(1.08);
-    }
+
+.hero-services{
+    background:linear-gradient(rgba(8,25,49,.75),rgba(8,25,49,.75)),
+               url("{% static 'images/heavy-construction-equipment.jpg' %}") center/cover;
+    color:#fff;
+    padding:120px 0;
+}
+
+.hero-services h1{
+    font-size:3rem;
+    font-weight:800;
+}
+
+.hero-services p{
+    max-width:700px;
+    margin:auto;
+    opacity:.95;
+}
+
+.service-card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.4s;
+    height:100%;
+}
+
+.service-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 30px 60px rgba(0,0,0,.15);
+}
+
+.service-image{
+    height:240px;
+    overflow:hidden;
+}
+
+.service-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.service-card:hover img{
+    transform:scale(1.08);
+}
+
+.icon-circle{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:#ffc107;
+    color:#081931;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin-top:-38px;
+    margin-left:25px;
+    position:relative;
+    z-index:10;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.service-card ul{
+    padding-left:18px;
+}
+
+.service-card ul li{
+    margin-bottom:8px;
+    color:#666;
+}
+
+.service-card .btn{
+    border-radius:50px;
+    padding:10px 28px;
+}
+
+.cta-section{
+    background:#081931;
+    color:#fff;
+}
+
 </style>
 {% endblock %}
 
 {% block content %}
-<section id="services" class="py-5 bg-light">
-    <div class="container py-5">
-        <div class="text-center mb-5">
-            <h2 class="section-title">Our Core Services</h2>
-            <p class="lead text-muted">
-                Professional construction and engineering solutions delivered across East Africa
-            </p>
-        </div>
 
-        <div class="row g-4">
-            <!-- Service 1 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card service-card h-100 shadow">
-                    <img src="{% static 'images/images.jpg' %}" class="card-img-top" alt="Building Construction">
-                    <div class="card-body p-4">
-                        <i class="fas fa-building fa-3x text-warning mb-3"></i>
-                        <h4>Building Construction</h4>
-                        <p class="text-muted">
-                            Residential, commercial, industrial, and institutional buildings executed to international standards.
-                        </p>
-                        <a href="#" class="btn btn-outline-warning mt-3">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 2 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card service-card h-100 shadow">
-                    <img src="{% static 'images/images3.jpg' %}" class="card-img-top" alt="Civil Engineering">
-                    <div class="card-body p-4">
-                        <i class="fas fa-road fa-3x text-warning mb-3"></i>
-                        <h4>Civil Engineering & Infrastructure</h4>
-                        <p class="text-muted">
-                            Roads, bridges, drainage systems, foundations, and large-scale infrastructure development.
-                        </p>
-                        <a href="#" class="btn btn-outline-warning mt-3">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 3 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card service-card h-100 shadow">
-                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top" alt="Equipment Rental">
-                    <div class="card-body p-4">
-                        <i class="fas fa-truck-monster fa-3x text-warning mb-3"></i>
-                        <h4>Heavy Equipment Rental</h4>
-                        <p class="text-muted">
-                            Reliable excavators, loaders, bulldozers, cranes and more for short or long-term hire.
-                        </p>
-                        <a href="#" class="btn btn-outline-warning mt-3">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 4 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card service-card h-100 shadow">
-                    <img src="{% static 'images/images4.jpg' %}" class="card-img-top" alt="Real Estate">
-                    <div class="card-body p-4">
-                        <i class="fas fa-city fa-3x text-warning mb-3"></i>
-                        <h4>Real Estate Development</h4>
-                        <p class="text-muted">
-                            Land acquisition, luxury housing, commercial properties and investment opportunities.
-                        </p>
-                        <a href="#" class="btn btn-outline-warning mt-3">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 5 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card service-card h-100 shadow">
-                    <img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="card-img-top" alt="Road Construction">
-                    <div class="card-body p-4">
-                        <i class="fas fa-hard-hat fa-3x text-warning mb-3"></i>
-                        <h4>Road Construction</h4>
-                        <p class="text-muted">
-                            Complete road construction, rehabilitation, and surfacing solutions.
-                        </p>
-                        <a href="#" class="btn btn-outline-warning mt-3">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 6 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="card service-card h-100 shadow">
-                    <img src="{% static 'images/images.jpg' %}" class="card-img-top" alt="Consultancy">
-                    <div class="card-body p-4">
-                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
-                        <h4>Construction Consultancy</h4>
-                        <p class="text-muted">
-                            Project management, supervision, feasibility studies, and professional subcontracting.
-                        </p>
-                        <a href="#" class="btn btn-outline-warning mt-3">Learn More</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="hero-services text-center">
+    <div class="container">
+        <h1>Professional Construction Solutions</h1>
+        <p class="lead mt-3">
+            Delivering world-class engineering, construction, heavy equipment rental,
+            infrastructure development and real estate solutions across Tanzania.
+        </p>
     </div>
 </section>
+
+
+<section class="py-5 bg-light">
+<div class="container py-5">
+
+<div class="text-center mb-5">
+<h2 class="fw-bold">Our Core Services</h2>
+<p class="text-muted">
+Comprehensive engineering and construction services tailored for government,
+private institutions and individual clients.
+</p>
+</div>
+
+<div class="row g-4">
+
+<!-- Building -->
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card service-card shadow">
+
+<div class="service-image">
+<img src="{% static 'images/images.jpg' %}" alt="">
+</div>
+
+<div class="icon-circle">
+<i class="fas fa-building"></i>
+</div>
+
+<div class="card-body p-4">
+
+<h4 class="fw-bold mb-3">
+Building Construction
+</h4>
+
+<p class="text-muted">
+We construct residential, commercial, industrial and institutional buildings using
+modern engineering standards.
+</p>
+
+<ul>
+<li>Commercial Buildings</li>
+<li>Residential Housing</li>
+<li>Industrial Facilities</li>
+<li>Turnkey Projects</li>
+</ul>
+
+<a href="#" class="btn btn-warning mt-3">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Civil -->
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card service-card shadow">
+
+<div class="service-image">
+<img src="{% static 'images/images3.jpg' %}" alt="">
+</div>
+
+<div class="icon-circle">
+<i class="fas fa-road"></i>
+</div>
+
+<div class="card-body p-4">
+
+<h4 class="fw-bold mb-3">
+Civil Engineering
+</h4>
+
+<p class="text-muted">
+Professional civil engineering services for major infrastructure developments.
+</p>
+
+<ul>
+<li>Roads</li>
+<li>Drainage Systems</li>
+<li>Bridges</li>
+<li>Foundations</li>
+</ul>
+
+<a href="#" class="btn btn-warning mt-3">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Equipment -->
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card service-card shadow">
+
+<div class="service-image">
+<img src="{% static 'images/heavy-construction-equipment.jpg' %}" alt="">
+</div>
+
+<div class="icon-circle">
+<i class="fas fa-truck-monster"></i>
+</div>
+
+<div class="card-body p-4">
+
+<h4 class="fw-bold mb-3">
+Heavy Equipment Rental
+</h4>
+
+<p class="text-muted">
+Reliable construction equipment available for short-term and long-term projects.
+</p>
+
+<ul>
+<li>Excavators</li>
+<li>Bulldozers</li>
+<li>Loaders</li>
+<li>Graders</li>
+</ul>
+
+<a href="#" class="btn btn-warning mt-3">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Real Estate -->
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card service-card shadow">
+
+<div class="service-image">
+<img src="{% static 'images/images4.jpg' %}" alt="">
+</div>
+
+<div class="icon-circle">
+<i class="fas fa-city"></i>
+</div>
+
+<div class="card-body p-4">
+
+<h4 class="fw-bold mb-3">
+Real Estate Development
+</h4>
+
+<p class="text-muted">
+Premium property development and investment opportunities.
+</p>
+
+<ul>
+<li>Land Sales</li>
+<li>Housing Projects</li>
+<li>Commercial Buildings</li>
+<li>Investment Advisory</li>
+</ul>
+
+<a href="#" class="btn btn-warning mt-3">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Roads -->
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card service-card shadow">
+
+<div class="service-image">
+<img src="{% static 'images/excavator-construction-equipment.jpg' %}" alt="">
+</div>
+
+<div class="icon-circle">
+<i class="fas fa-hard-hat"></i>
+</div>
+
+<div class="card-body p-4">
+
+<h4 class="fw-bold mb-3">
+Road Construction
+</h4>
+
+<p class="text-muted">
+Construction and rehabilitation of urban and rural transportation networks.
+</p>
+
+<ul>
+<li>Road Surfacing</li>
+<li>Earthworks</li>
+<li>Drainage</li>
+<li>Maintenance</li>
+</ul>
+
+<a href="#" class="btn btn-warning mt-3">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Consultancy -->
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card service-card shadow">
+
+<div class="service-image">
+<img src="{% static 'images/images.jpg' %}" alt="">
+</div>
+
+<div class="icon-circle">
+<i class="fas fa-users"></i>
+</div>
+
+<div class="card-body p-4">
+
+<h4 class="fw-bold mb-3">
+Construction Consultancy
+</h4>
+
+<p class="text-muted">
+Professional consultancy and project management for successful project delivery.
+</p>
+
+<ul>
+<li>Project Management</li>
+<li>Feasibility Studies</li>
+<li>Site Supervision</li>
+<li>Contract Administration</li>
+</ul>
+
+<a href="#" class="btn btn-warning mt-3">
+Learn More
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="cta-section py-5">
+
+<div class="container text-center">
+
+<h2 class="fw-bold">
+Need Professional Construction Services?
+</h2>
+
+<p class="lead mt-3 mb-4">
+Partner with RLB-AM Construction & Real Estate Ltd for reliable engineering,
+construction and infrastructure solutions.
+</p>
+
+<a href="{% url 'contact' %}" class="btn btn-warning btn-lg px-5">
+Request a Quote
+</a>
+
+</div>
+
+</section>
+
 {% endblock %}

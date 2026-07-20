@@ -1,0 +1,105 @@
+/* =====================================================
+   RLB-AM Messages
+===================================================== */
+
+.custom-alert{
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:18px 20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    animation:messageSlide .45s ease;
+
+}
+
+.custom-alert .alert-icon{
+
+    width:36px;
+
+    text-align:center;
+
+    font-size:24px;
+
+}
+
+/* Success */
+
+.alert-success{
+
+    border-left:6px solid #198754;
+
+}
+
+.alert-success .alert-icon{
+
+    color:#198754;
+
+}
+
+/* Error */
+
+.alert-danger,
+.alert-error{
+
+    border-left:6px solid #dc3545;
+
+}
+
+.alert-danger .alert-icon,
+.alert-error .alert-icon{
+
+    color:#dc3545;
+
+}
+
+/* Warning */
+
+.alert-warning{
+
+    border-left:6px solid #ffc107;
+
+}
+
+.alert-warning .alert-icon{
+
+    color:#ffc107;
+
+}
+
+/* Info */
+
+.alert-info{
+
+    border-left:6px solid #0dcaf0;
+
+}
+
+.alert-info .alert-icon{
+
+    color:#0dcaf0;
+
+}
+
+@keyframes messageSlide{
+
+from{
+
+opacity:0;
+
+transform:translateY(-20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}

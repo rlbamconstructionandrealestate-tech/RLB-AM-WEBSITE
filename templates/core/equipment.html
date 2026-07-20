@@ -1,51 +1,336 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}Heavy Equipment Fleet - RLB-AM Construction{% endblock %}
+{% block title %}Heavy Equipment Fleet | RLB-AM Construction & Real Estate Ltd.{% endblock %}
 
 {% block content %}
-<section id="equipment" class="py-5">
-    <div class="container py-5">
-        <div class="text-center mb-5">
-            <h2 class="section-title">Our Heavy Equipment Fleet</h2>
-            <p class="lead text-muted">Modern, reliable machinery for every project scale</p>
-        </div>
 
-        <div class="row g-4">
-            <div class="col-lg-3 col-md-6">
-                <div class="position-relative overflow-hidden rounded shadow equipment-card">
-                    <img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="img-fluid">
-                    <div class="p-3 bg-dark text-white text-center">
-                        <h5>Excavators</h5>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="position-relative overflow-hidden rounded shadow equipment-card">
-                    <img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="img-fluid">
-                    <div class="p-3 bg-dark text-white text-center">
-                        <h5>Wheel Loaders</h5>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="position-relative overflow-hidden rounded shadow equipment-card">
-                    <img src="{% static 'images/images3.jpg' %}" class="img-fluid">
-                    <div class="p-3 bg-dark text-white text-center">
-                        <h5>Bulldozers</h5>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="position-relative overflow-hidden rounded shadow equipment-card">
-                    <img src="{% static 'images/images4.jpg' %}" class="img-fluid">
-                    <div class="p-3 bg-dark text-white text-center">
-                        <h5>Dump Trucks</h5>
-                    </div>
-                </div>
-            </div>
-            <!-- Add more equipment cards as needed -->
-        </div>
-    </div>
+<section class="py-5 mt-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h1 class="display-4 fw-bold">
+Heavy Equipment Fleet
+</h1>
+
+<p class="lead text-muted">
+Professional construction equipment available for hire across Tanzania and East Africa.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Excavators</h4>
+
+<p class="text-muted">
+Heavy-duty excavation for construction, mining and infrastructure projects.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ Operator Available</li>
+<li>✔ Daily & Monthly Hire</li>
+<li>✔ Fuel Efficient</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Wheel Loaders</h4>
+
+<p class="text-muted">
+Fast and efficient loading operations for every project size.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ Experienced Operators</li>
+<li>✔ Modern Fleet</li>
+<li>✔ Reliable Performance</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/images3.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Bulldozers</h4>
+
+<p class="text-muted">
+Land clearing, grading and heavy earthmoving operations.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ High Productivity</li>
+<li>✔ Certified Operators</li>
+<li>✔ On-site Support</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Dump Trucks</h4>
+
+<p class="text-muted">
+Reliable transportation of aggregates, soil and construction materials.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ Large Capacity</li>
+<li>✔ Long Distance Haulage</li>
+<li>✔ Well Maintained</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Motor Graders</h4>
+
+<p class="text-muted">
+Road shaping, leveling and finishing works.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ Precision Grading</li>
+<li>✔ Road Projects</li>
+<li>✔ Experienced Crew</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Roller Compactors</h4>
+
+<p class="text-muted">
+Professional soil and asphalt compaction services.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ Smooth Finish</li>
+<li>✔ High Efficiency</li>
+<li>✔ Ready for Hire</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/images.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Concrete Mixers</h4>
+
+<p class="text-muted">
+Reliable concrete production for residential and commercial projects.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ High Capacity</li>
+<li>✔ Continuous Operation</li>
+<li>✔ Well Serviced</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card equipment-card border-0 shadow h-100">
+
+<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
+
+<div class="card-body">
+
+<h4>Crawler Cranes</h4>
+
+<p class="text-muted">
+Heavy lifting solutions for industrial and infrastructure projects.
+</p>
+
+<ul class="list-unstyled">
+
+<li>✔ Heavy Lifting</li>
+<li>✔ Certified Operators</li>
+<li>✔ Nationwide Service</li>
+
+</ul>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
+
+Request Hire
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </section>
+
+<section class="py-5 bg-dark text-white">
+
+<div class="container text-center">
+
+<h2 class="fw-bold mb-3">
+
+Need Equipment for Your Project?
+
+</h2>
+
+<p class="lead mb-4">
+
+Our machines are available for short-term and long-term rental anywhere in East Africa.
+
+</p>
+
+<a href="{% url 'core:quote' %}" class="btn btn-warning btn-lg px-5 me-3">
+
+Request Quotation
+
+</a>
+
+<a href="https://wa.me/255621009999" class="btn btn-outline-light btn-lg px-5">
+
+WhatsApp Us
+
+</a>
+
+</div>
+
+</section>
+
 {% endblock %}

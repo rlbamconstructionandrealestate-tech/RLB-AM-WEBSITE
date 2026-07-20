@@ -1,12 +1,8 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block title %}
-Request A Quote | RLB-AM Construction
-{% endblock %}
-
+{% block title %}Request a Quote | RLB-AM Construction & Real Estate Ltd.{% endblock %}
 
 {% block content %}
-
 
 <section class="py-5 mt-5">
 
@@ -14,135 +10,251 @@ Request A Quote | RLB-AM Construction
 
 <div class="text-center mb-5">
 
-<h1 class="fw-bold">
-Request A Free Quote
+<h1 class="display-4 fw-bold">
+
+Request a Free Quote
+
 </h1>
 
-<p>
-Tell us about your construction project and our engineering team will contact you.
+<p class="lead text-muted">
+
+Complete the form below and our engineering team will contact you within 24 hours.
+
 </p>
 
 </div>
 
-
-
-<div class="row justify-content-center">
+<div class="row g-5">
 
 <div class="col-lg-8">
 
+<div class="card border-0 shadow">
 
-<form class="card shadow p-5">
+<div class="card-body p-5">
 
+<form method="post">
 
-<div class="mb-3">
+{% csrf_token %}
 
-<label>
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="form-label fw-semibold">
+
 Full Name
+
 </label>
 
-<input class="form-control"
-type="text"
-placeholder="Your Name">
+<input type="text"
+class="form-control form-control-lg"
+name="name"
+required>
 
 </div>
 
+<div class="col-md-6 mb-4">
 
-<div class="mb-3">
+<label class="form-label fw-semibold">
 
-<label>
 Phone Number
+
 </label>
 
-<input class="form-control"
-type="text"
-placeholder="Phone">
+<input type="text"
+class="form-control form-control-lg"
+name="phone"
+required>
 
 </div>
 
+</div>
 
-<div class="mb-3">
+<div class="row">
 
-<label>
-Email
+<div class="col-md-6 mb-4">
+
+<label class="form-label fw-semibold">
+
+Email Address
+
 </label>
 
-<input class="form-control"
-type="email"
-placeholder="Email">
+<input type="email"
+class="form-control form-control-lg"
+name="email"
+required>
 
 </div>
 
+<div class="col-md-6 mb-4">
 
+<label class="form-label fw-semibold">
 
-<div class="mb-3">
+Project Location
 
-<label>
+</label>
+
+<input type="text"
+class="form-control form-control-lg"
+name="location">
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label fw-semibold">
+
 Service Required
+
 </label>
 
-<select class="form-control">
+<select class="form-select form-select-lg" name="service">
 
-<option>
-Building Construction
-</option>
-
-<option>
-Road Construction
-</option>
-
-<option>
-Equipment Rental
-</option>
-
-<option>
-Real Estate Development
-</option>
-
-<option>
-Other
-</option>
-
+<option>Building Construction</option>
+<option>Civil Engineering</option>
+<option>Road Construction</option>
+<option>Heavy Equipment Rental</option>
+<option>Real Estate Development</option>
+<option>Infrastructure Development</option>
+<option>Construction Consultancy</option>
+<option>Other</option>
 
 </select>
 
 </div>
 
+<div class="mb-4">
 
+<label class="form-label fw-semibold">
 
-<div class="mb-3">
+Estimated Budget
 
-<label>
-Project Details
 </label>
 
-<textarea class="form-control"
-rows="5"
-placeholder="Describe your project">
+<select class="form-select form-select-lg" name="budget">
 
-</textarea>
+<option>Below TZS 10 Million</option>
+<option>TZS 10M - 50M</option>
+<option>TZS 50M - 100M</option>
+<option>TZS 100M - 500M</option>
+<option>Above TZS 500 Million</option>
+
+</select>
 
 </div>
 
+<div class="mb-4">
 
+<label class="form-label fw-semibold">
 
-<button class="btn btn-warning btn-lg">
+Project Details
+
+</label>
+
+<textarea
+class="form-control"
+rows="7"
+name="message"
+placeholder="Describe your project..."
+required></textarea>
+
+</div>
+
+<button class="btn btn-warning btn-lg px-5">
+
+<i class="fas fa-paper-plane me-2"></i>
 
 Submit Request
 
 </button>
 
-
 </form>
 
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow mb-4">
+
+<div class="card-body p-4">
+
+<h4 class="mb-4">
+
+Why Choose Us?
+
+</h4>
+
+<p>✔ Professional Engineers</p>
+
+<p>✔ Modern Equipment Fleet</p>
+
+<p>✔ Affordable Pricing</p>
+
+<p>✔ On-Time Delivery</p>
+
+<p>✔ Quality Assurance</p>
+
+<p>✔ East Africa Coverage</p>
 
 </div>
 
 </div>
 
+<div class="card border-0 bg-dark text-white shadow">
+
+<div class="card-body p-4">
+
+<h4 class="mb-3">
+
+Need Immediate Assistance?
+
+</h4>
+
+<p>
+
+Call us or send a WhatsApp message for a faster response.
+
+</p>
+
+<h5 class="text-warning">
+
++255 621 009 999
+
+</h5>
+
+<h5 class="text-warning">
+
++255 742 249 999
+
+</h5>
+
+<a href="https://wa.me/255621009999"
+
+class="btn btn-warning w-100 mt-3">
+
+<i class="fab fa-whatsapp me-2"></i>
+
+Chat on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 </div>
 
 </section>
-
 
 {% endblock %}
