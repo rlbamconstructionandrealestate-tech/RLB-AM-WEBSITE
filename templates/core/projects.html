@@ -1,320 +1,1550 @@
+```html
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Our Projects | RLB-AM Construction & Real Estate Ltd.{% endblock %}
+{% block title %}
+Our Projects | RLB-AM Construction & Real Estate Ltd.
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+/* ==========================================================
+   PROJECTS PAGE
+========================================================== */
+
+.rlbam-projects-page{
+    background:#f7f9fc;
+    color:#071A33;
+}
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.rlbam-projects-hero{
+    position:relative;
+    min-height:480px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(4,18,36,.97),
+            rgba(7,32,58,.82)
+        ),
+        url("{% static 'images/images4.jpg' %}")
+        center/cover no-repeat;
+}
+
+
+.rlbam-projects-hero::before{
+    content:"";
+    position:absolute;
+    width:650px;
+    height:650px;
+    right:-330px;
+    top:-330px;
+    border:1px solid rgba(212,175,55,.16);
+    border-radius:50%;
+}
+
+
+.rlbam-projects-hero::after{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    left:-270px;
+    bottom:-300px;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:50%;
+}
+
+
+.rlbam-projects-hero-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+    padding:90px 0 100px;
+}
+
+
+.rlbam-projects-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+
+    color:#D4AF37;
+    font-size:.70rem;
+    font-weight:900;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+
+.rlbam-projects-eyebrow::before{
+    content:"";
+    width:38px;
+    height:2px;
+    background:#D4AF37;
+}
+
+
+.rlbam-projects-hero h1{
+    margin:0;
+    color:#fff;
+    font-size:clamp(2.7rem,6vw,5rem);
+    font-weight:950;
+    line-height:1.02;
+    letter-spacing:-2.5px;
+}
+
+
+.rlbam-projects-hero h1 span{
+    color:#D4AF37;
+}
+
+
+.rlbam-projects-hero p{
+    max-width:700px;
+    margin:24px 0 0;
+    color:rgba(255,255,255,.64);
+    font-size:.88rem;
+    line-height:1.9;
+}
+
+
+/* ==========================================================
+   BREADCRUMB
+========================================================== */
+
+.rlbam-projects-breadcrumb{
+    position:absolute;
+    left:0;
+    bottom:28px;
+    z-index:3;
+}
+
+
+.rlbam-projects-breadcrumb a,
+.rlbam-projects-breadcrumb span{
+    color:rgba(255,255,255,.48);
+    font-size:.67rem;
+    text-decoration:none;
+}
+
+
+.rlbam-projects-breadcrumb span{
+    color:#D4AF37;
+}
+
+
+.rlbam-projects-breadcrumb i{
+    margin:0 9px;
+    color:rgba(255,255,255,.25);
+    font-size:.48rem;
+}
+
+
+/* ==========================================================
+   STATS
+========================================================== */
+
+.rlbam-project-stats{
+    position:relative;
+    z-index:5;
+    margin-top:-65px;
+}
+
+
+.rlbam-project-stat-card{
+    height:100%;
+    padding:25px 20px;
+    border:1px solid #E2E8F0;
+    border-radius:17px;
+    background:#fff;
+    box-shadow:0 20px 45px rgba(7,26,51,.08);
+    text-align:center;
+    transition:.35s ease;
+}
+
+
+.rlbam-project-stat-card:hover{
+    transform:translateY(-6px);
+    border-color:#D4AF37;
+}
+
+
+.rlbam-project-stat-number{
+    color:#071A33;
+    font-size:1.75rem;
+    font-weight:950;
+}
+
+
+.rlbam-project-stat-number span{
+    color:#D4AF37;
+}
+
+
+.rlbam-project-stat-label{
+    margin-top:4px;
+    color:#718096;
+    font-size:.62rem;
+    font-weight:750;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+
+/* ==========================================================
+   PROJECT SECTION
+========================================================== */
+
+.rlbam-projects-section{
+    padding:110px 0 100px;
+}
+
+
+.rlbam-projects-heading{
+    max-width:750px;
+    margin:0 auto 55px;
+    text-align:center;
+}
+
+
+.rlbam-projects-heading-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    color:#B18A1C;
+    font-size:.68rem;
+    font-weight:900;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+}
+
+
+.rlbam-projects-heading-eyebrow::before,
+.rlbam-projects-heading-eyebrow::after{
+    content:"";
+    width:25px;
+    height:2px;
+    background:#D4AF37;
+}
+
+
+.rlbam-projects-heading h2{
+    margin:16px 0 13px;
+    color:#071A33;
+    font-size:clamp(2rem,4vw,3.2rem);
+    font-weight:950;
+    line-height:1.1;
+}
+
+
+.rlbam-projects-heading h2 span{
+    color:#D4AF37;
+}
+
+
+.rlbam-projects-heading p{
+    margin:0;
+    color:#718096;
+    font-size:.76rem;
+    line-height:1.8;
+}
+
+
+/* ==========================================================
+   PROJECT CARD
+========================================================== */
+
+.rlbam-project-card{
+    height:100%;
+    overflow:hidden;
+    border:1px solid #E2E8F0;
+    border-radius:22px;
+    background:#fff;
+    box-shadow:0 12px 35px rgba(7,26,51,.06);
+    transition:.4s cubic-bezier(.22,1,.36,1);
+}
+
+
+.rlbam-project-card:hover{
+    transform:translateY(-9px);
+    border-color:rgba(212,175,55,.55);
+    box-shadow:0 25px 55px rgba(7,26,51,.12);
+}
+
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+.rlbam-project-image{
+    position:relative;
+    height:245px;
+    overflow:hidden;
+}
+
+
+.rlbam-project-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s cubic-bezier(.22,1,.36,1);
+}
+
+
+.rlbam-project-card:hover .rlbam-project-image img{
+    transform:scale(1.07);
+}
+
+
+.rlbam-project-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(4,18,36,.60),
+        transparent 55%
+    );
+}
+
+
+/* ==========================================================
+   STATUS
+========================================================== */
+
+.rlbam-project-status{
+    position:absolute;
+    top:17px;
+    left:17px;
+    z-index:3;
+
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+
+    padding:7px 11px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.94);
+
+    color:#071A33;
+
+    font-size:.59rem;
+    font-weight:900;
+}
+
+
+.rlbam-status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+}
+
+
+.rlbam-status-completed .rlbam-status-dot{
+    background:#198754;
+}
+
+
+.rlbam-status-ongoing .rlbam-status-dot{
+    background:#D4AF37;
+}
+
+
+/* ==========================================================
+   PROJECT BODY
+========================================================== */
+
+.rlbam-project-body{
+    padding:25px;
+}
+
+
+.rlbam-project-category{
+    margin-bottom:9px;
+    color:#B18A1C;
+    font-size:.58rem;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+
+.rlbam-project-body h3{
+    margin:0 0 10px;
+    color:#071A33;
+    font-size:1.05rem;
+    font-weight:900;
+}
+
+
+.rlbam-project-location{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-bottom:13px;
+    color:#64748B;
+    font-size:.63rem;
+}
+
+
+.rlbam-project-location i{
+    color:#D4AF37;
+}
+
+
+.rlbam-project-description{
+    min-height:68px;
+    margin:0;
+    color:#718096;
+    font-size:.68rem;
+    line-height:1.75;
+}
+
+
+/* ==========================================================
+   PROJECT META
+========================================================== */
+
+.rlbam-project-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+
+    margin-top:20px;
+    padding-top:17px;
+
+    border-top:1px solid #E9EEF4;
+}
+
+
+.rlbam-project-meta-label{
+    color:#9AA5B4;
+    font-size:.55rem;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+
+.rlbam-project-meta-value{
+    margin-top:3px;
+    color:#071A33;
+    font-size:.61rem;
+    font-weight:850;
+}
+
+
+/* ==========================================================
+   PROJECT BUTTON
+========================================================== */
+
+.rlbam-project-button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+
+    width:100%;
+    margin-top:20px;
+    padding:12px 16px;
+
+    border-radius:50px;
+
+    background:#071A33;
+    color:#fff !important;
+
+    text-decoration:none;
+
+    font-size:.65rem;
+    font-weight:850;
+
+    transition:.3s ease;
+}
+
+
+.rlbam-project-button i{
+    color:#D4AF37;
+    transition:.3s ease;
+}
+
+
+.rlbam-project-button:hover{
+    background:#D4AF37;
+    color:#071A33 !important;
+    transform:translateY(-2px);
+}
+
+
+.rlbam-project-button:hover i{
+    color:#071A33;
+    transform:translateX(4px);
+}
+
+
+/* ==========================================================
+   CTA
+========================================================== */
+
+.rlbam-projects-cta{
+    position:relative;
+    overflow:hidden;
+    padding:105px 0;
+    background:#061426;
+    color:#fff;
+}
+
+
+.rlbam-projects-cta::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    right:-320px;
+    top:-340px;
+    border:1px solid rgba(212,175,55,.13);
+    border-radius:50%;
+}
+
+
+.rlbam-projects-cta::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    left:-240px;
+    bottom:-250px;
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:50%;
+}
+
+
+.rlbam-projects-cta-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+
+.rlbam-projects-cta-eyebrow{
+    color:#D4AF37;
+    font-size:.66rem;
+    font-weight:900;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+
+.rlbam-projects-cta h2{
+    margin:16px 0;
+    color:#fff;
+    font-size:clamp(2rem,4vw,3.4rem);
+    font-weight:950;
+    line-height:1.1;
+}
+
+
+.rlbam-projects-cta h2 span{
+    color:#D4AF37;
+}
+
+
+.rlbam-projects-cta p{
+    max-width:650px;
+    margin:0 auto 30px;
+    color:rgba(255,255,255,.57);
+    font-size:.76rem;
+    line-height:1.8;
+}
+
+
+.rlbam-cta-buttons{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+
+.rlbam-cta-primary,
+.rlbam-cta-secondary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+
+    min-width:185px;
+    padding:14px 22px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-size:.67rem;
+    font-weight:850;
+
+    transition:.3s ease;
+}
+
+
+.rlbam-cta-primary{
+    background:#D4AF37;
+    color:#061426 !important;
+}
+
+
+.rlbam-cta-primary:hover{
+    background:#F0D66D;
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px rgba(212,175,55,.15);
+}
+
+
+.rlbam-cta-secondary{
+    border:1px solid rgba(255,255,255,.22);
+    color:#fff !important;
+}
+
+
+.rlbam-cta-secondary:hover{
+    border-color:#D4AF37;
+    background:rgba(212,175,55,.08);
+    transform:translateY(-3px);
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:991px){
+
+    .rlbam-projects-hero{
+        min-height:430px;
+    }
+
+    .rlbam-project-stats{
+        margin-top:-45px;
+    }
+
+    .rlbam-projects-section{
+        padding-top:90px;
+    }
+
+}
+
+
+@media(max-width:767px){
+
+    .rlbam-projects-hero-content{
+        padding:75px 0 90px;
+    }
+
+    .rlbam-projects-hero h1{
+        letter-spacing:-1.5px;
+    }
+
+    .rlbam-projects-section{
+        padding:75px 0;
+    }
+
+    .rlbam-project-image{
+        height:220px;
+    }
+
+    .rlbam-projects-cta{
+        padding:75px 0;
+    }
+
+}
+
+
+@media(max-width:575px){
+
+    .rlbam-project-stats{
+        margin-top:-30px;
+    }
+
+    .rlbam-project-stat-card{
+        padding:20px 15px;
+    }
+
+    .rlbam-project-stat-number{
+        font-size:1.4rem;
+    }
+
+    .rlbam-project-body{
+        padding:21px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
 
 {% block content %}
 
-<section class="py-5 mt-5">
+<div class="rlbam-projects-page">
 
-<div class="container">
 
-<div class="text-center mb-5">
+    <!-- ======================================================
+         HERO
+    ====================================================== -->
 
-<h1 class="display-4 fw-bold">
+    <section class="rlbam-projects-hero">
 
-Our Projects
+        <div class="container">
 
-</h1>
+            <div class="rlbam-projects-hero-content">
 
-<p class="lead text-muted">
+                <div class="rlbam-projects-eyebrow">
+                    Our Portfolio
+                </div>
 
-Delivering quality construction and engineering projects across East Africa.
+                <h1>
+                    Projects That
+                    <span>Build the Future.</span>
+                </h1>
 
-</p>
+                <p>
+                    Explore our construction, civil engineering,
+                    infrastructure, equipment and real estate
+                    project portfolio.
+                </p>
+
+            </div>
+
+
+            <div class="rlbam-projects-breadcrumb">
+
+                <a href="{% url 'core:home' %}">
+                    Home
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span>
+                    Our Projects
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================================
+         STATS
+    ====================================================== -->
+
+    <section class="rlbam-project-stats">
+
+        <div class="container">
+
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-project-stat-card">
+
+                        <div class="rlbam-project-stat-number">
+                            25<span>+</span>
+                        </div>
+
+                        <div class="rlbam-project-stat-label">
+                            Projects
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-project-stat-card">
+
+                        <div class="rlbam-project-stat-number">
+                            5<span>+</span>
+                        </div>
+
+                        <div class="rlbam-project-stat-label">
+                            Service Areas
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-project-stat-card">
+
+                        <div class="rlbam-project-stat-number">
+                            10<span>+</span>
+                        </div>
+
+                        <div class="rlbam-project-stat-label">
+                            Equipment Solutions
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-project-stat-card">
+
+                        <div class="rlbam-project-stat-number">
+                            100<span>%</span>
+                        </div>
+
+                        <div class="rlbam-project-stat-label">
+                            Commitment
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================================
+         PROJECTS
+    ====================================================== -->
+
+    <section class="rlbam-projects-section">
+
+        <div class="container">
+
+
+            <div class="rlbam-projects-heading">
+
+                <div class="rlbam-projects-heading-eyebrow">
+                    Featured Work
+                </div>
+
+                <h2>
+                    Our Selected
+                    <span>Projects.</span>
+                </h2>
+
+                <p>
+                    A selection of construction, engineering,
+                    infrastructure and real estate projects
+                    representing the services we provide.
+                </p>
+
+            </div>
+
+
+
+            <div class="row g-4">
+
+
+                <!-- =================================================
+                     PROJECT 1
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="rlbam-project-card">
+
+                        <div class="rlbam-project-image">
+
+                            <img
+                                src="{% static 'images/images4.jpg' %}"
+                                alt="Commercial Office Complex"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-project-status rlbam-status-completed">
+
+                                <span class="rlbam-status-dot"></span>
+
+                                Completed
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-project-body">
+
+                            <div class="rlbam-project-category">
+                                Commercial Building
+                            </div>
+
+                            <h3>
+                                Commercial Office Complex
+                            </h3>
+
+                            <div class="rlbam-project-location">
+
+                                <i class="fas fa-location-dot"></i>
+
+                                Dodoma, Tanzania
+
+                            </div>
+
+                            <p class="rlbam-project-description">
+
+                                Construction of a modern commercial
+                                office building with professional
+                                finishes and functional spaces.
+
+                            </p>
+
+
+                            <div class="rlbam-project-meta">
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Sector
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Commercial
+                                    </div>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Status
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Completed
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-project-button">
+
+                                Start Similar Project
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROJECT 2
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="rlbam-project-card">
+
+                        <div class="rlbam-project-image">
+
+                            <img
+                                src="{% static 'images/images3.jpg' %}"
+                                alt="Road Infrastructure Project"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-project-status rlbam-status-completed">
+
+                                <span class="rlbam-status-dot"></span>
+
+                                Completed
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-project-body">
+
+                            <div class="rlbam-project-category">
+                                Civil Engineering
+                            </div>
+
+                            <h3>
+                                Road Infrastructure Project
+                            </h3>
+
+                            <div class="rlbam-project-location">
+
+                                <i class="fas fa-location-dot"></i>
+
+                                Tanzania
+
+                            </div>
+
+                            <p class="rlbam-project-description">
+
+                                Road construction, drainage systems
+                                and supporting infrastructure works
+                                for improved connectivity.
+
+                            </p>
+
+
+                            <div class="rlbam-project-meta">
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Sector
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Civil Works
+                                    </div>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Status
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Completed
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-project-button">
+
+                                Start Similar Project
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROJECT 3
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="rlbam-project-card">
+
+                        <div class="rlbam-project-image">
+
+                            <img
+                                src="{% static 'images/heavy-construction-equipment.jpg' %}"
+                                alt="Luxury Residential Estate"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-project-status rlbam-status-ongoing">
+
+                                <span class="rlbam-status-dot"></span>
+
+                                Ongoing
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-project-body">
+
+                            <div class="rlbam-project-category">
+                                Real Estate
+                            </div>
+
+                            <h3>
+                                Luxury Residential Estate
+                            </h3>
+
+                            <div class="rlbam-project-location">
+
+                                <i class="fas fa-location-dot"></i>
+
+                                Arusha, Tanzania
+
+                            </div>
+
+                            <p class="rlbam-project-description">
+
+                                Modern residential development
+                                supported by infrastructure,
+                                utilities and site development.
+
+                            </p>
+
+
+                            <div class="rlbam-project-meta">
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Sector
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Real Estate
+                                    </div>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Status
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Ongoing
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-project-button">
+
+                                Start Similar Project
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROJECT 4
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="rlbam-project-card">
+
+                        <div class="rlbam-project-image">
+
+                            <img
+                                src="{% static 'images/images.jpg' %}"
+                                alt="Industrial Warehouse"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-project-status rlbam-status-completed">
+
+                                <span class="rlbam-status-dot"></span>
+
+                                Completed
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-project-body">
+
+                            <div class="rlbam-project-category">
+                                Industrial
+                            </div>
+
+                            <h3>
+                                Industrial Warehouse
+                            </h3>
+
+                            <div class="rlbam-project-location">
+
+                                <i class="fas fa-location-dot"></i>
+
+                                Morogoro, Tanzania
+
+                            </div>
+
+                            <p class="rlbam-project-description">
+
+                                Large-scale warehouse construction
+                                designed for logistics and industrial
+                                operations.
+
+                            </p>
+
+
+                            <div class="rlbam-project-meta">
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Sector
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Industrial
+                                    </div>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Status
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Completed
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-project-button">
+
+                                Start Similar Project
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROJECT 5
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="rlbam-project-card">
+
+                        <div class="rlbam-project-image">
+
+                            <img
+                                src="{% static 'images/images4.jpg' %}"
+                                alt="Bridge Construction"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-project-status rlbam-status-completed">
+
+                                <span class="rlbam-status-dot"></span>
+
+                                Completed
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-project-body">
+
+                            <div class="rlbam-project-category">
+                                Infrastructure
+                            </div>
+
+                            <h3>
+                                Bridge Construction
+                            </h3>
+
+                            <div class="rlbam-project-location">
+
+                                <i class="fas fa-location-dot"></i>
+
+                                Mbeya, Tanzania
+
+                            </div>
+
+                            <p class="rlbam-project-description">
+
+                                Bridge engineering and transport
+                                infrastructure development for
+                                improved mobility.
+
+                            </p>
+
+
+                            <div class="rlbam-project-meta">
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Sector
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Infrastructure
+                                    </div>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Status
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Completed
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-project-button">
+
+                                Start Similar Project
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROJECT 6
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="rlbam-project-card">
+
+                        <div class="rlbam-project-image">
+
+                            <img
+                                src="{% static 'images/heavy-construction-equipment.jpg' %}"
+                                alt="Regional Highway Project"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-project-status rlbam-status-ongoing">
+
+                                <span class="rlbam-status-dot"></span>
+
+                                Ongoing
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-project-body">
+
+                            <div class="rlbam-project-category">
+                                Road Construction
+                            </div>
+
+                            <h3>
+                                Regional Highway Project
+                            </h3>
+
+                            <div class="rlbam-project-location">
+
+                                <i class="fas fa-location-dot"></i>
+
+                                East Africa
+
+                            </div>
+
+                            <p class="rlbam-project-description">
+
+                                Highway construction supported by
+                                heavy equipment and site development
+                                solutions.
+
+                            </p>
+
+
+                            <div class="rlbam-project-meta">
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Sector
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Roads
+                                    </div>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="rlbam-project-meta-label">
+                                        Status
+                                    </div>
+
+                                    <div class="rlbam-project-meta-value">
+                                        Ongoing
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-project-button">
+
+                                Start Similar Project
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================================
+         CTA
+    ====================================================== -->
+
+    <section class="rlbam-projects-cta">
+
+        <div class="container">
+
+            <div class="rlbam-projects-cta-content">
+
+                <div class="rlbam-projects-cta-eyebrow">
+                    Start Your Project
+                </div>
+
+                <h2>
+                    Let's Build Your
+                    <span>Next Project.</span>
+                </h2>
+
+                <p>
+                    From planning and site development to
+                    construction and equipment solutions,
+                    RLB-AM is ready to discuss your next project.
+                </p>
+
+
+                <div class="rlbam-cta-buttons">
+
+                    <a
+                        href="{% url 'core:quote' %}"
+                        class="rlbam-cta-primary">
+
+                        <i class="fas fa-file-signature"></i>
+
+                        Request Quotation
+
+                    </a>
+
+
+                    <a
+                        href="{% url 'core:contact' %}"
+                        class="rlbam-cta-secondary">
+
+                        <i class="fas fa-phone"></i>
+
+                        Contact Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
 
 </div>
-
-<div class="row g-4">
-
-<div class="col-lg-4 col-md-6">
-
-<div class="card border-0 shadow h-100">
-
-<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<span class="badge bg-success mb-3">Completed</span>
-
-<h4>Commercial Office Complex</h4>
-
-<p><i class="fas fa-location-dot text-warning me-2"></i>Dodoma, Tanzania</p>
-
-<p class="text-muted">
-
-Construction of a modern commercial office building with premium finishes.
-
-</p>
-
-<div class="d-flex justify-content-between">
-
-<span><strong>Category</strong></span>
-
-<span>Commercial Building</span>
-
-</div>
-
-<hr>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Start Similar Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-4 col-md-6">
-
-<div class="card border-0 shadow h-100">
-
-<img src="{% static 'images/images3.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<span class="badge bg-success mb-3">Completed</span>
-
-<h4>Road Infrastructure Project</h4>
-
-<p><i class="fas fa-location-dot text-warning me-2"></i>Tanzania</p>
-
-<p class="text-muted">
-
-Road construction, drainage systems and supporting infrastructure.
-
-</p>
-
-<div class="d-flex justify-content-between">
-
-<span><strong>Category</strong></span>
-
-<span>Civil Engineering</span>
-
-</div>
-
-<hr>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Start Similar Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-4 col-md-6">
-
-<div class="card border-0 shadow h-100">
-
-<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<span class="badge bg-primary mb-3">Ongoing</span>
-
-<h4>Luxury Residential Estate</h4>
-
-<p><i class="fas fa-location-dot text-warning me-2"></i>Arusha, Tanzania</p>
-
-<p class="text-muted">
-
-Modern residential development with premium infrastructure and utilities.
-
-</p>
-
-<div class="d-flex justify-content-between">
-
-<span><strong>Category</strong></span>
-
-<span>Real Estate</span>
-
-</div>
-
-<hr>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Start Similar Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-4 col-md-6">
-
-<div class="card border-0 shadow h-100">
-
-<img src="{% static 'images/images.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<span class="badge bg-success mb-3">Completed</span>
-
-<h4>Industrial Warehouse</h4>
-
-<p><i class="fas fa-location-dot text-warning me-2"></i>Morogoro</p>
-
-<p class="text-muted">
-
-Large-scale industrial warehouse construction for logistics operations.
-
-</p>
-
-<div class="d-flex justify-content-between">
-
-<span><strong>Category</strong></span>
-
-<span>Industrial</span>
-
-</div>
-
-<hr>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Start Similar Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-4 col-md-6">
-
-<div class="card border-0 shadow h-100">
-
-<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<span class="badge bg-success mb-3">Completed</span>
-
-<h4>Bridge Construction</h4>
-
-<p><i class="fas fa-location-dot text-warning me-2"></i>Mbeya</p>
-
-<p class="text-muted">
-
-Bridge engineering and transport infrastructure development.
-
-</p>
-
-<div class="d-flex justify-content-between">
-
-<span><strong>Category</strong></span>
-
-<span>Infrastructure</span>
-
-</div>
-
-<hr>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Start Similar Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-4 col-md-6">
-
-<div class="card border-0 shadow h-100">
-
-<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<span class="badge bg-primary mb-3">Ongoing</span>
-
-<h4>Regional Highway Project</h4>
-
-<p><i class="fas fa-location-dot text-warning me-2"></i>East Africa</p>
-
-<p class="text-muted">
-
-Highway construction supported by our modern heavy equipment fleet.
-
-</p>
-
-<div class="d-flex justify-content-between">
-
-<span><strong>Category</strong></span>
-
-<span>Road Construction</span>
-
-</div>
-
-<hr>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Start Similar Project
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="py-5 bg-dark text-white">
-
-<div class="container text-center">
-
-<h2 class="fw-bold mb-3">
-
-Let's Build Your Next Project
-
-</h2>
-
-<p class="lead mb-4">
-
-From planning to completion, RLB-AM delivers quality, safety and excellence.
-
-</p>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning btn-lg px-5 me-3">
-
-Request Quotation
-
-</a>
-
-<a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg px-5">
-
-Contact Us
-
-</a>
-
-</div>
-
-</section>
 
 {% endblock %}
+```

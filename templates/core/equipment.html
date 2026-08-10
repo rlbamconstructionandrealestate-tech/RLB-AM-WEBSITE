@@ -1,336 +1,1848 @@
+```html
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Heavy Equipment Fleet | RLB-AM Construction & Real Estate Ltd.{% endblock %}
+{% block title %}
+Heavy Equipment Fleet | RLB-AM Construction & Real Estate Ltd.
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+/* ==========================================================
+   RLB-AM EQUIPMENT PAGE
+========================================================== */
+
+.rlbam-equipment-page{
+    background:#f7f9fc;
+    color:#071A33;
+}
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.rlbam-equipment-hero{
+    position:relative;
+    min-height:480px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(4,18,36,.97),
+            rgba(7,32,58,.80)
+        ),
+        url("{% static 'images/heavy-construction-equipment.jpg' %}")
+        center/cover no-repeat;
+}
+
+
+.rlbam-equipment-hero::before{
+    content:"";
+    position:absolute;
+    width:650px;
+    height:650px;
+    right:-330px;
+    top:-330px;
+    border:1px solid rgba(212,175,55,.15);
+    border-radius:50%;
+}
+
+
+.rlbam-equipment-hero::after{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    left:-280px;
+    bottom:-320px;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:50%;
+}
+
+
+.rlbam-equipment-hero-content{
+    position:relative;
+    z-index:2;
+    max-width:850px;
+    padding:90px 0 100px;
+}
+
+
+.rlbam-equipment-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+
+    color:#D4AF37;
+
+    font-size:.70rem;
+    font-weight:900;
+
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+
+.rlbam-equipment-eyebrow::before{
+    content:"";
+    width:38px;
+    height:2px;
+    background:#D4AF37;
+}
+
+
+.rlbam-equipment-hero h1{
+    margin:0;
+
+    color:#fff;
+
+    font-size:clamp(2.5rem,6vw,4.8rem);
+    font-weight:950;
+
+    line-height:1.03;
+    letter-spacing:-2.5px;
+}
+
+
+.rlbam-equipment-hero h1 span{
+    color:#D4AF37;
+}
+
+
+.rlbam-equipment-hero p{
+    max-width:720px;
+
+    margin:25px 0 0;
+
+    color:rgba(255,255,255,.63);
+
+    font-size:.88rem;
+    line-height:1.9;
+}
+
+
+/* ==========================================================
+   BREADCRUMB
+========================================================== */
+
+.rlbam-equipment-breadcrumb{
+    position:absolute;
+    left:0;
+    bottom:28px;
+
+    z-index:3;
+}
+
+
+.rlbam-equipment-breadcrumb a,
+.rlbam-equipment-breadcrumb span{
+
+    color:rgba(255,255,255,.45);
+
+    font-size:.67rem;
+
+    text-decoration:none;
+}
+
+
+.rlbam-equipment-breadcrumb span{
+    color:#D4AF37;
+}
+
+
+.rlbam-equipment-breadcrumb i{
+
+    margin:0 9px;
+
+    color:rgba(255,255,255,.25);
+
+    font-size:.48rem;
+}
+
+
+/* ==========================================================
+   QUICK STATS
+========================================================== */
+
+.rlbam-equipment-stats{
+    position:relative;
+    z-index:5;
+
+    margin-top:-65px;
+}
+
+
+.rlbam-equipment-stat{
+
+    height:100%;
+
+    padding:25px 18px;
+
+    border:1px solid #E2E8F0;
+
+    border-radius:17px;
+
+    background:#fff;
+
+    box-shadow:
+        0 20px 45px rgba(7,26,51,.08);
+
+    text-align:center;
+
+    transition:.35s ease;
+}
+
+
+.rlbam-equipment-stat:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#D4AF37;
+}
+
+
+.rlbam-equipment-stat-icon{
+
+    width:43px;
+    height:43px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 12px;
+
+    border-radius:12px;
+
+    background:rgba(212,175,55,.10);
+
+    color:#B18A1C;
+
+    font-size:.85rem;
+}
+
+
+.rlbam-equipment-stat-number{
+
+    color:#071A33;
+
+    font-size:1.55rem;
+
+    font-weight:950;
+}
+
+
+.rlbam-equipment-stat-number span{
+    color:#D4AF37;
+}
+
+
+.rlbam-equipment-stat-label{
+
+    margin-top:4px;
+
+    color:#718096;
+
+    font-size:.58rem;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    letter-spacing:.7px;
+}
+
+
+/* ==========================================================
+   MAIN SECTION
+========================================================== */
+
+.rlbam-equipment-section{
+
+    padding:110px 0 100px;
+}
+
+
+/* ==========================================================
+   SECTION HEADER
+========================================================== */
+
+.rlbam-equipment-heading{
+
+    max-width:760px;
+
+    margin:0 auto 55px;
+
+    text-align:center;
+}
+
+
+.rlbam-equipment-heading-eyebrow{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    color:#B18A1C;
+
+    font-size:.68rem;
+
+    font-weight:900;
+
+    letter-spacing:1.8px;
+
+    text-transform:uppercase;
+}
+
+
+.rlbam-equipment-heading-eyebrow::before,
+.rlbam-equipment-heading-eyebrow::after{
+
+    content:"";
+
+    width:25px;
+    height:2px;
+
+    background:#D4AF37;
+}
+
+
+.rlbam-equipment-heading h2{
+
+    margin:16px 0 13px;
+
+    color:#071A33;
+
+    font-size:clamp(2rem,4vw,3.1rem);
+
+    font-weight:950;
+
+    line-height:1.1;
+}
+
+
+.rlbam-equipment-heading h2 span{
+    color:#D4AF37;
+}
+
+
+.rlbam-equipment-heading p{
+
+    margin:0;
+
+    color:#718096;
+
+    font-size:.76rem;
+
+    line-height:1.8;
+}
+
+
+/* ==========================================================
+   EQUIPMENT CARD
+========================================================== */
+
+.rlbam-equipment-card{
+
+    position:relative;
+
+    height:100%;
+
+    overflow:hidden;
+
+    border:1px solid #E2E8F0;
+
+    border-radius:21px;
+
+    background:#fff;
+
+    box-shadow:
+        0 12px 35px rgba(7,26,51,.055);
+
+    transition:
+        transform .4s cubic-bezier(.22,1,.36,1),
+        box-shadow .4s ease,
+        border-color .3s ease;
+}
+
+
+.rlbam-equipment-card:hover{
+
+    transform:translateY(-9px);
+
+    border-color:rgba(212,175,55,.55);
+
+    box-shadow:
+        0 25px 55px rgba(7,26,51,.12);
+}
+
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+.rlbam-equipment-image{
+
+    position:relative;
+
+    height:220px;
+
+    overflow:hidden;
+}
+
+
+.rlbam-equipment-image img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:
+        transform .65s cubic-bezier(.22,1,.36,1);
+}
+
+
+.rlbam-equipment-card:hover
+.rlbam-equipment-image img{
+
+    transform:scale(1.08);
+}
+
+
+.rlbam-equipment-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(4,18,36,.58),
+            transparent 55%
+        );
+}
+
+
+/* ==========================================================
+   FLEET STATUS
+========================================================== */
+
+.rlbam-equipment-status{
+
+    position:absolute;
+
+    top:16px;
+    left:16px;
+
+    z-index:3;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:7px 11px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.94);
+
+    color:#071A33;
+
+    font-size:.57rem;
+
+    font-weight:900;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+}
+
+
+.rlbam-equipment-status-dot{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#198754;
+}
+
+
+/* ==========================================================
+   EQUIPMENT BODY
+========================================================== */
+
+.rlbam-equipment-body{
+
+    padding:24px;
+}
+
+
+.rlbam-equipment-category{
+
+    margin-bottom:8px;
+
+    color:#B18A1C;
+
+    font-size:.56rem;
+
+    font-weight:900;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+}
+
+
+.rlbam-equipment-body h3{
+
+    margin:0 0 11px;
+
+    color:#071A33;
+
+    font-size:1.03rem;
+
+    font-weight:900;
+}
+
+
+.rlbam-equipment-description{
+
+    min-height:66px;
+
+    margin:0;
+
+    color:#718096;
+
+    font-size:.66rem;
+
+    line-height:1.75;
+}
+
+
+/* ==========================================================
+   FEATURES
+========================================================== */
+
+.rlbam-equipment-features{
+
+    list-style:none;
+
+    margin:18px 0 0;
+
+    padding:16px 0 0;
+
+    border-top:1px solid #E9EEF4;
+}
+
+
+.rlbam-equipment-features li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:9px;
+
+    color:#64748B;
+
+    font-size:.61rem;
+}
+
+
+.rlbam-equipment-features li i{
+
+    color:#D4AF37;
+
+    font-size:.58rem;
+}
+
+
+/* ==========================================================
+   REQUEST BUTTON
+========================================================== */
+
+.rlbam-equipment-button{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    width:100%;
+
+    margin-top:18px;
+
+    padding:12px 16px;
+
+    border-radius:50px;
+
+    background:#071A33;
+
+    color:#fff !important;
+
+    text-decoration:none;
+
+    font-size:.64rem;
+
+    font-weight:850;
+
+    transition:.3s ease;
+}
+
+
+.rlbam-equipment-button i{
+
+    color:#D4AF37;
+
+    transition:.3s ease;
+}
+
+
+.rlbam-equipment-button:hover{
+
+    background:#D4AF37;
+
+    color:#071A33 !important;
+
+    transform:translateY(-2px);
+}
+
+
+.rlbam-equipment-button:hover i{
+
+    color:#071A33;
+
+    transform:translateX(4px);
+}
+
+
+/* ==========================================================
+   CTA
+========================================================== */
+
+.rlbam-equipment-cta{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:105px 0;
+
+    background:#061426;
+
+    color:#fff;
+}
+
+
+.rlbam-equipment-cta::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:620px;
+    height:620px;
+
+    right:-340px;
+    top:-350px;
+
+    border:1px solid rgba(212,175,55,.13);
+
+    border-radius:50%;
+}
+
+
+.rlbam-equipment-cta::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    left:-240px;
+    bottom:-250px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    border-radius:50%;
+}
+
+
+.rlbam-equipment-cta-content{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:850px;
+
+    margin:auto;
+
+    text-align:center;
+}
+
+
+.rlbam-equipment-cta-eyebrow{
+
+    color:#D4AF37;
+
+    font-size:.65rem;
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+
+.rlbam-equipment-cta h2{
+
+    margin:16px 0;
+
+    color:#fff;
+
+    font-size:clamp(2rem,4vw,3.35rem);
+
+    font-weight:950;
+
+    line-height:1.1;
+}
+
+
+.rlbam-equipment-cta h2 span{
+    color:#D4AF37;
+}
+
+
+.rlbam-equipment-cta p{
+
+    max-width:650px;
+
+    margin:0 auto 30px;
+
+    color:rgba(255,255,255,.56);
+
+    font-size:.76rem;
+
+    line-height:1.8;
+}
+
+
+/* ==========================================================
+   CTA BUTTONS
+========================================================== */
+
+.rlbam-equipment-cta-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+
+.rlbam-equipment-primary,
+.rlbam-equipment-secondary{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    min-width:190px;
+
+    padding:14px 22px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-size:.66rem;
+
+    font-weight:850;
+
+    transition:.3s ease;
+}
+
+
+.rlbam-equipment-primary{
+
+    background:#D4AF37;
+
+    color:#061426 !important;
+}
+
+
+.rlbam-equipment-primary:hover{
+
+    background:#F0D66D;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 14px 30px rgba(212,175,55,.15);
+}
+
+
+.rlbam-equipment-secondary{
+
+    border:1px solid rgba(255,255,255,.22);
+
+    color:#fff !important;
+}
+
+
+.rlbam-equipment-secondary:hover{
+
+    border-color:#D4AF37;
+
+    background:rgba(212,175,55,.08);
+
+    transform:translateY(-3px);
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:991px){
+
+    .rlbam-equipment-hero{
+        min-height:430px;
+    }
+
+    .rlbam-equipment-stats{
+        margin-top:-45px;
+    }
+
+    .rlbam-equipment-section{
+        padding-top:90px;
+    }
+
+}
+
+
+@media(max-width:767px){
+
+    .rlbam-equipment-hero-content{
+        padding:75px 0 90px;
+    }
+
+    .rlbam-equipment-hero h1{
+        letter-spacing:-1.5px;
+    }
+
+    .rlbam-equipment-section{
+        padding:75px 0;
+    }
+
+    .rlbam-equipment-image{
+        height:230px;
+    }
+
+    .rlbam-equipment-cta{
+        padding:75px 0;
+    }
+
+}
+
+
+@media(max-width:575px){
+
+    .rlbam-equipment-stats{
+        margin-top:-30px;
+    }
+
+    .rlbam-equipment-stat{
+        padding:20px 12px;
+    }
+
+    .rlbam-equipment-stat-number{
+        font-size:1.35rem;
+    }
+
+    .rlbam-equipment-body{
+        padding:21px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
 
 {% block content %}
 
-<section class="py-5 mt-5">
+<div class="rlbam-equipment-page">
 
-<div class="container">
 
-<div class="text-center mb-5">
+    <!-- ======================================================
+         HERO
+    ====================================================== -->
 
-<h1 class="display-4 fw-bold">
-Heavy Equipment Fleet
-</h1>
+    <section class="rlbam-equipment-hero">
 
-<p class="lead text-muted">
-Professional construction equipment available for hire across Tanzania and East Africa.
-</p>
+        <div class="container">
+
+            <div class="rlbam-equipment-hero-content">
+
+                <div class="rlbam-equipment-eyebrow">
+                    Equipment Solutions
+                </div>
+
+                <h1>
+                    Powering Projects
+                    <span>With the Right Equipment.</span>
+                </h1>
+
+                <p>
+                    Reliable heavy construction equipment available
+                    for short-term and long-term hire across Tanzania
+                    and East Africa.
+                </p>
+
+            </div>
+
+
+            <div class="rlbam-equipment-breadcrumb">
+
+                <a href="{% url 'core:home' %}">
+                    Home
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span>
+                    Equipment Fleet
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================================
+         STATS
+    ====================================================== -->
+
+    <section class="rlbam-equipment-stats">
+
+        <div class="container">
+
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-equipment-stat">
+
+                        <div class="rlbam-equipment-stat-icon">
+
+                            <i class="fas fa-truck-monster"></i>
+
+                        </div>
+
+                        <div class="rlbam-equipment-stat-number">
+                            8<span>+</span>
+                        </div>
+
+                        <div class="rlbam-equipment-stat-label">
+                            Equipment Categories
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-equipment-stat">
+
+                        <div class="rlbam-equipment-stat-icon">
+
+                            <i class="fas fa-map-location-dot"></i>
+
+                        </div>
+
+                        <div class="rlbam-equipment-stat-number">
+                            3<span>+</span>
+                        </div>
+
+                        <div class="rlbam-equipment-stat-label">
+                            Service Regions
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-equipment-stat">
+
+                        <div class="rlbam-equipment-stat-icon">
+
+                            <i class="fas fa-calendar-check"></i>
+
+                        </div>
+
+                        <div class="rlbam-equipment-stat-number">
+                            7<span>/7</span>
+                        </div>
+
+                        <div class="rlbam-equipment-stat-label">
+                            Project Support
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="rlbam-equipment-stat">
+
+                        <div class="rlbam-equipment-stat-icon">
+
+                            <i class="fas fa-shield-halved"></i>
+
+                        </div>
+
+                        <div class="rlbam-equipment-stat-number">
+                            100<span>%</span>
+                        </div>
+
+                        <div class="rlbam-equipment-stat-label">
+                            Commitment
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================================
+         EQUIPMENT
+    ====================================================== -->
+
+    <section class="rlbam-equipment-section">
+
+        <div class="container">
+
+
+            <div class="rlbam-equipment-heading">
+
+                <div class="rlbam-equipment-heading-eyebrow">
+                    Our Fleet
+                </div>
+
+                <h2>
+                    Heavy Equipment
+                    <span>Available for Hire.</span>
+                </h2>
+
+                <p>
+                    Choose from our equipment solutions for
+                    excavation, earthmoving, road construction,
+                    material handling and infrastructure projects.
+                </p>
+
+            </div>
+
+
+
+            <div class="row g-4">
+
+
+                <!-- =================================================
+                     EXCAVATORS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/excavator-construction-equipment.jpg' %}"
+                                alt="Excavators"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Earthmoving
+                            </div>
+
+                            <h3>
+                                Excavators
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Heavy-duty excavation solutions
+                                for construction, mining and
+                                infrastructure projects.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Operator Available
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Daily & Monthly Hire
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Fuel Efficient
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     WHEEL LOADERS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/heavy-construction-equipment.jpg' %}"
+                                alt="Wheel Loaders"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Material Handling
+                            </div>
+
+                            <h3>
+                                Wheel Loaders
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Fast and efficient loading
+                                operations for construction
+                                and infrastructure projects.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Experienced Operators
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Modern Fleet
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Reliable Performance
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     BULLDOZERS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/images3.jpg' %}"
+                                alt="Bulldozers"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Earthmoving
+                            </div>
+
+                            <h3>
+                                Bulldozers
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Land clearing, grading and
+                                heavy earthmoving operations
+                                for demanding sites.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    High Productivity
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Certified Operators
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    On-Site Support
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DUMP TRUCKS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/images4.jpg' %}"
+                                alt="Dump Trucks"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Haulage
+                            </div>
+
+                            <h3>
+                                Dump Trucks
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Reliable transportation of
+                                aggregates, soil and construction
+                                materials.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Large Capacity
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Long Distance Haulage
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Well Maintained
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MOTOR GRADERS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/heavy-construction-equipment.jpg' %}"
+                                alt="Motor Graders"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Road Construction
+                            </div>
+
+                            <h3>
+                                Motor Graders
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Professional road shaping,
+                                leveling and finishing
+                                equipment.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Precision Grading
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Road Projects
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Experienced Crew
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ROLLER COMPACTORS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/excavator-construction-equipment.jpg' %}"
+                                alt="Roller Compactors"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Compaction
+                            </div>
+
+                            <h3>
+                                Roller Compactors
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Professional soil and asphalt
+                                compaction equipment for
+                                road and site works.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Smooth Finish
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    High Efficiency
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Ready for Hire
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CONCRETE MIXERS
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/images.jpg' %}"
+                                alt="Concrete Mixers"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Concrete Works
+                            </div>
+
+                            <h3>
+                                Concrete Mixers
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Reliable concrete production
+                                equipment for residential,
+                                commercial and civil works.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    High Capacity
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Continuous Operation
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Well Serviced
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CRAWLER CRANES
+                ================================================== -->
+
+                <div class="col-xl-3 col-lg-4 col-md-6">
+
+                    <article class="rlbam-equipment-card">
+
+                        <div class="rlbam-equipment-image">
+
+                            <img
+                                src="{% static 'images/images4.jpg' %}"
+                                alt="Crawler Cranes"
+                                loading="lazy"
+                            >
+
+                            <div class="rlbam-equipment-status">
+
+                                <span class="rlbam-equipment-status-dot"></span>
+
+                                Available for Hire
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="rlbam-equipment-body">
+
+                            <div class="rlbam-equipment-category">
+                                Heavy Lifting
+                            </div>
+
+                            <h3>
+                                Crawler Cranes
+                            </h3>
+
+                            <p class="rlbam-equipment-description">
+
+                                Heavy lifting solutions for
+                                industrial, infrastructure and
+                                specialized construction projects.
+
+                            </p>
+
+
+                            <ul class="rlbam-equipment-features">
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Heavy Lifting
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Certified Operators
+                                </li>
+
+                                <li>
+                                    <i class="fas fa-check"></i>
+                                    Nationwide Service
+                                </li>
+
+                            </ul>
+
+
+                            <a
+                                href="{% url 'core:quote' %}"
+                                class="rlbam-equipment-button">
+
+                                Request Hire
+
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================================
+         CTA
+    ====================================================== -->
+
+    <section class="rlbam-equipment-cta">
+
+        <div class="container">
+
+            <div class="rlbam-equipment-cta-content">
+
+                <div class="rlbam-equipment-cta-eyebrow">
+                    Equipment Rental Solutions
+                </div>
+
+                <h2>
+                    Need Equipment for
+                    <span>Your Project?</span>
+                </h2>
+
+                <p>
+                    Our equipment solutions are available for
+                    short-term and long-term projects across
+                    Tanzania and East Africa.
+                </p>
+
+
+                <div class="rlbam-equipment-cta-buttons">
+
+                    <a
+                        href="{% url 'core:quote' %}"
+                        class="rlbam-equipment-primary">
+
+                        <i class="fas fa-file-signature"></i>
+
+                        Request Quotation
+
+                    </a>
+
+
+                    <a
+                        href="https://wa.me/255621009999"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rlbam-equipment-secondary">
+
+                        <i class="fab fa-whatsapp"></i>
+
+                        WhatsApp Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
 
 </div>
-
-<div class="row g-4">
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Excavators</h4>
-
-<p class="text-muted">
-Heavy-duty excavation for construction, mining and infrastructure projects.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ Operator Available</li>
-<li>✔ Daily & Monthly Hire</li>
-<li>✔ Fuel Efficient</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Wheel Loaders</h4>
-
-<p class="text-muted">
-Fast and efficient loading operations for every project size.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ Experienced Operators</li>
-<li>✔ Modern Fleet</li>
-<li>✔ Reliable Performance</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/images3.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Bulldozers</h4>
-
-<p class="text-muted">
-Land clearing, grading and heavy earthmoving operations.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ High Productivity</li>
-<li>✔ Certified Operators</li>
-<li>✔ On-site Support</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Dump Trucks</h4>
-
-<p class="text-muted">
-Reliable transportation of aggregates, soil and construction materials.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ Large Capacity</li>
-<li>✔ Long Distance Haulage</li>
-<li>✔ Well Maintained</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/heavy-construction-equipment.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Motor Graders</h4>
-
-<p class="text-muted">
-Road shaping, leveling and finishing works.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ Precision Grading</li>
-<li>✔ Road Projects</li>
-<li>✔ Experienced Crew</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/excavator-construction-equipment.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Roller Compactors</h4>
-
-<p class="text-muted">
-Professional soil and asphalt compaction services.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ Smooth Finish</li>
-<li>✔ High Efficiency</li>
-<li>✔ Ready for Hire</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/images.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Concrete Mixers</h4>
-
-<p class="text-muted">
-Reliable concrete production for residential and commercial projects.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ High Capacity</li>
-<li>✔ Continuous Operation</li>
-<li>✔ Well Serviced</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-lg-3 col-md-6">
-
-<div class="card equipment-card border-0 shadow h-100">
-
-<img src="{% static 'images/images4.jpg' %}" class="card-img-top">
-
-<div class="card-body">
-
-<h4>Crawler Cranes</h4>
-
-<p class="text-muted">
-Heavy lifting solutions for industrial and infrastructure projects.
-</p>
-
-<ul class="list-unstyled">
-
-<li>✔ Heavy Lifting</li>
-<li>✔ Certified Operators</li>
-<li>✔ Nationwide Service</li>
-
-</ul>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning w-100">
-
-Request Hire
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="py-5 bg-dark text-white">
-
-<div class="container text-center">
-
-<h2 class="fw-bold mb-3">
-
-Need Equipment for Your Project?
-
-</h2>
-
-<p class="lead mb-4">
-
-Our machines are available for short-term and long-term rental anywhere in East Africa.
-
-</p>
-
-<a href="{% url 'core:quote' %}" class="btn btn-warning btn-lg px-5 me-3">
-
-Request Quotation
-
-</a>
-
-<a href="https://wa.me/255621009999" class="btn btn-outline-light btn-lg px-5">
-
-WhatsApp Us
-
-</a>
-
-</div>
-
-</section>
 
 {% endblock %}
+```
